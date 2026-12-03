@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ImagePlus, Loader2, Trash2, X } from 'lucide-rea
 import { createClient } from '@/lib/supabase/client'
 import type { ActionState } from '@/features/admin/errors'
 import { TimerSoundFields } from './TimerSoundFields'
+import { DurationField, StepperField } from './TimeInputs'
 import {
   BOARD_BUCKET,
   boardMediaUrl,
@@ -159,22 +160,6 @@ export function BoardEditor({
       setError(r.message ?? null)
     }
   }
-
-  const num = (v: number, set: (n: number) => void, min: number, max: number, label: string, id: string) => (
-    <label htmlFor={id} className="space-y-1">
-      <span className="block text-xs text-zinc-400">{label}</span>
-      <input
-        id={id}
-        type="number"
-        inputMode="numeric"
-        min={min}
-        max={max}
-        value={v}
-        onChange={(e) => set(Math.min(max, Math.max(min, Number(e.target.value) || 0)))}
-        className={`${input} w-24 text-center`}
-      />
-    </label>
-  )
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/80 p-3 sm:p-6" onClick={onClose}>
@@ -402,17 +387,26 @@ export function BoardEditor({
             ))}
           </div>
           {mode === 'interval' && (
-            <div className="flex flex-wrap gap-3">
-              {num(work, setWork, 5, 3600, 'Trabajo (seg)', 'tm-work')}
-              {num(rest, setRest, 0, 3600, 'Descanso (seg)', 'tm-rest')}
-              {num(rounds, setRounds, 1, 99, 'Rondas', 'tm-rounds')}
+            <div className="flex flex-wrap gap-4">
+              <DurationField id="tm-work" label="Trabajo" seconds={work} onChange={setWork} min={5} max={3600} presets={[20, 30, 40, 45, 60]} />
+              <DurationField id="tm-rest" label="Descanso" seconds={rest} onChange={setRest} min={0} max={3600} presets={[10, 15, 20, 30, 60]} />
+              <StepperField id="tm-rounds" label="Rondas" value={rounds} onChange={setRounds} min={1} max={99} />
             </div>
           )}
           {mode === 'countdown' && (
-            <div className="flex flex-wrap gap-3">
-              {num(cdMin, setCdMin, 0, 180, 'Minutos', 'tm-min')}
-              {num(cdSec, setCdSec, 0, 59, 'Segundos', 'tm-sec')}
-            </div>
+            <DurationField
+              id="tm-total"
+              label="Tiempo"
+              seconds={cdMin * 60 + cdSec}
+              onChange={(s) => {
+                setCdMin(Math.floor(s / 60))
+                setCdSec(s % 60)
+              }}
+              min={10}
+              max={180 * 60}
+              step={30}
+              presets={[300, 600, 900, 1200, 1800]}
+            />
           )}
           {mode !== 'none' && <TimerSoundFields sound={sound} beepS={beepS} onSound={setSound} onBeepS={setBeepS} idPrefix="tm" />}
           {mode !== 'none' && <p className="text-xs text-zinc-500">Lo arrancás y pausás desde tu celular cuando la pizarra está en la TV.</p>}

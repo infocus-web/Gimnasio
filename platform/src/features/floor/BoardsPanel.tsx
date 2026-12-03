@@ -7,6 +7,7 @@ import type { ActionState } from '@/features/admin/errors'
 import { timerElapsed, timerSummary, timerView, type BoardMedia, type BoardTimer, type TimerState } from '@/features/screens/board'
 import { BoardEditor } from './BoardEditor'
 import { TimerSoundFields } from './TimerSoundFields'
+import { DurationField, StepperField } from './TimeInputs'
 import type { BoardInput } from './board-actions'
 
 export interface BoardItem {
@@ -346,30 +347,15 @@ function QuickTimer({ busy, onShow }: { busy: boolean; onShow: (t: BoardTimer) =
   const [work, setWork] = useState(40)
   const [rest, setRest] = useState(20)
   const [rounds, setRounds] = useState(8)
-  const [min, setMin] = useState(10)
+  const [total, setTotal] = useState(10 * 60)
   const [sound, setSound] = useState(true)
   const [beepS, setBeepS] = useState(3)
-  const field = (label: string, v: number, set: (n: number) => void, lo: number, hi: number, id: string) => (
-    <label htmlFor={id} className="space-y-1">
-      <span className="block text-xs text-zinc-400">{label}</span>
-      <input
-        id={id}
-        type="number"
-        inputMode="numeric"
-        min={lo}
-        max={hi}
-        value={v}
-        onChange={(e) => set(Math.min(hi, Math.max(lo, Number(e.target.value) || 0)))}
-        className="min-h-[44px] w-20 rounded-xl border border-zinc-700 bg-black px-2 text-center text-white"
-      />
-    </label>
-  )
   const extra = { sound, beep_s: beepS }
   const timer: BoardTimer =
     mode === 'interval'
       ? { mode, work_s: work, rest_s: rest, rounds, ...extra }
       : mode === 'countdown'
-        ? { mode, total_s: min * 60, ...extra }
+        ? { mode, total_s: total, ...extra }
         : { mode, ...extra }
   return (
     <section aria-labelledby="quick-timer-title" className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-950 p-4">
@@ -396,15 +382,17 @@ function QuickTimer({ busy, onShow }: { busy: boolean; onShow: (t: BoardTimer) =
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-4">
         {mode === 'interval' && (
           <>
-            {field('Trabajo (seg)', work, setWork, 5, 3600, 'qt-work')}
-            {field('Descanso (seg)', rest, setRest, 0, 3600, 'qt-rest')}
-            {field('Rondas', rounds, setRounds, 1, 99, 'qt-rounds')}
+            <DurationField id="qt-work" label="Trabajo" seconds={work} onChange={setWork} min={5} max={3600} presets={[20, 30, 40, 45, 60]} />
+            <DurationField id="qt-rest" label="Descanso" seconds={rest} onChange={setRest} min={0} max={3600} presets={[10, 15, 20, 30, 60]} />
+            <StepperField id="qt-rounds" label="Rondas" value={rounds} onChange={setRounds} min={1} max={99} />
           </>
         )}
-        {mode === 'countdown' && field('Minutos', min, setMin, 1, 180, 'qt-min')}
+        {mode === 'countdown' && (
+          <DurationField id="qt-total" label="Tiempo" seconds={total} onChange={setTotal} min={10} max={180 * 60} step={30} presets={[300, 600, 900, 1200, 1800]} />
+        )}
         <button
           type="button"
           disabled={busy}
