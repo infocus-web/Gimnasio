@@ -732,10 +732,10 @@
     "semantic_hash": "b5bb2ea460bf461410dd4e8912498d94"
   },
   "platform/src/app/sitemap.ts": {
-    "mtime": 1793847890.8502226,
-    "seen": 1794664507.505104,
-    "ast_hash": "89c3363ae6cfb6b90e0fefae59b5df0c",
-    "semantic_hash": "89c3363ae6cfb6b90e0fefae59b5df0c"
+    "mtime": 1796406034.222021,
+    "seen": 1796418472.780231,
+    "ast_hash": "1be627e815ecf6c85a674890658656c6",
+    "semantic_hash": ""
   },
   "platform/src/components/InfoTip.tsx": {
     "mtime": 1792611917.6941874,
@@ -1962,10 +1962,10 @@
     "semantic_hash": "c698751aa1c7bd570f09502758dbfb0c"
   },
   "app-ios/app.json": {
-    "mtime": 1794365781.332531,
-    "seen": 1794664507.4945822,
-    "ast_hash": "82cf9369260006c50ec72d11dc87746c",
-    "semantic_hash": "82cf9369260006c50ec72d11dc87746c"
+    "mtime": 1796406033.8610592,
+    "seen": 1796418472.780231,
+    "ast_hash": "60b0c40d34123badf392ca566a9a4445",
+    "semantic_hash": ""
   },
   "app-ios/eas.json": {
     "mtime": 1794365781.6593888,
@@ -1974,10 +1974,10 @@
     "semantic_hash": "e28a8ce6f29882e3aef6eb72e1409f03"
   },
   "app-ios/package.json": {
-    "mtime": 1794365781.6528447,
-    "seen": 1794664507.4945822,
-    "ast_hash": "c1e7f91c2f46c66520786370df061d97",
-    "semantic_hash": "c1e7f91c2f46c66520786370df061d97"
+    "mtime": 1796406120.5586336,
+    "seen": 1796418472.780231,
+    "ast_hash": "fdc8f2ea8f852cc2b2b6428cc3817cda",
+    "semantic_hash": ""
   },
   "app-ios/src/app/(tabs)/_layout.tsx": {
     "mtime": 1794365781.078673,
@@ -3885,6 +3885,18 @@
     "mtime": 1796403170.8542023,
     "seen": 1796403685.5679207,
     "ast_hash": "1812b865dc4b8f952bc1e19e2155a980",
+    "semantic_hash": ""
+  },
+  "platform/src/app/borrar-cuenta/page.tsx": {
+    "mtime": 1796406034.982287,
+    "seen": 1796418472.780231,
+    "ast_hash": "a87f54e44bae1a0208c8ab3b9c81d68c",
+    "semantic_hash": ""
+  },
+  "app-ios/GUIA-PUBLICAR-APPS.md": {
+    "mtime": 1796406034.6040075,
+    "seen": 1796418472.7812235,
+    "ast_hash": "9d287b990baf7046d62ca35d3b4422bc",
     "semantic_hash": ""
   }
 }
