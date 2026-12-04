@@ -6,7 +6,7 @@ La app está en `D:\PROYECTOS\Gimnasio\app-ios`. Está hecha con Expo y usa el m
 Qué hace la versión 1.0:
 - **Ingresar** con email y contraseña, con Apple o con Google. Queda la sesión abierta (se guarda en el Llavero del iPhone).
 - **Crear cuenta** y **"Olvidé mi contraseña"** con el código de 6 números, sin salir de la app.
-- **Mi QR:** el mismo QR que lee la tablet del molinete (`get_checkin_token`). Cambia solo cada 30 segundos, sube el brillo al máximo y no deja que se apague la pantalla. Negro sobre blanco, para que la tablet lo lea con cualquier luz.
+- **Mi QR:** el mismo QR que lee la tablet del molinete (`get_checkin_token`). Cambia solo cada 15 segundos, sube el brillo al máximo y no deja que se apague la pantalla. Negro sobre blanco, para que la tablet lo lea con cualquier luz.
 - **Clases:** próximos 7 días, reservar, cancelar y lista de espera (`book_class` / `cancel_booking`, las mismas que la web).
 - **Mi cuenta:** plan, estado y vencimiento de la cuota, grupo familiar, WhatsApp, cerrar sesión y **borrar cuenta** (Apple lo exige).
 - Cuentas familiares: el que paga elige arriba para quién es el QR o la reserva.

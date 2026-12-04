@@ -53,7 +53,7 @@ function deniedText(r: Result) {
   if (r.reason === 'RECENT_ENTRY' && r.guest) return 'Ya entraste hace un momento con este pase.'
   return REASONS[r.reason ?? ''] ?? 'Pasá por recepción.'
 }
-const SAME_QR_IGNORE_MS = 60_000
+const SAME_QR_IGNORE_MS = 15_000
 
 // Modo espera: sin movimiento frente a la cámara durante este tiempo se muestra la publicidad
 const IDLE_MS = 10_000
@@ -329,7 +329,7 @@ export function TurnstileKiosk({ gymName, storageKey, slug }: { gymName: string;
           return
         }
         setOnline((prev) => r.opener_online ?? prev)
-        // QR nuevo (rota cada 30 s) del socio que acaba de pasar: silencio
+        // QR nuevo (rota cada 15 s) del socio que acaba de pasar: silencio
         if (r.duplicate && Date.now() - shownAt.current < SAME_QR_IGNORE_MS) return
         const seq = ++scanSeq.current
         setUnlock(null)
