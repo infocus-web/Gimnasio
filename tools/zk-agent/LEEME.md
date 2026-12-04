@@ -25,6 +25,15 @@ gimnasio, habla con el lector por la red local (puerto 4370) y con la plataforma
   en hora el reloj del lector. Después de cambiar el modo, en PowerShell como administrador:
   `Stop-ScheduledTask 'Evolution - Intermediario lector'; Start-ScheduledTask 'Evolution - Intermediario lector'` (o reiniciar la PC).
 
+## Aviso al apagar y energía
+
+El asistente del `.exe` además:
+
+- deja la notebook **sin suspenderse** cuando está enchufada y **sin apagarse al cerrar la tapa**;
+- instala `aviso_apagado.ps1` (arranca escondido cuando alguien entra a Windows, con un escudo al lado del reloj).
+  Si alguien apaga o reinicia, Windows frena y muestra "Molinete Evolution": hay que elegir **Cancelar**.
+  Cada intento queda en `apagados.log`.
+
 ## Importante
 
 - El programa viejo (Control Gym) tiene que quedar **cerrado**: el lector atiende una conexión por vez.

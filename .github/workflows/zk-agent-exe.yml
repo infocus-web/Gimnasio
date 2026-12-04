@@ -20,7 +20,15 @@ jobs:
         working-directory: tools/zk-agent
         run: >
           pyinstaller --noconfirm --onefile --console --uac-admin
-          --name IntermediarioEvolution --hidden-import agente intermediario.py
+          --name IntermediarioEvolution --hidden-import agente
+          --add-data "aviso_apagado.ps1;." intermediario.py
+      - name: Probar el aviso al apagar (que compile en Windows PowerShell)
+        working-directory: tools/zk-agent
+        shell: pwsh
+        run: |
+          $env:AVISO_SOLO_COMPILAR = '1'
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aviso_apagado.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'aviso_apagado.ps1 no compila' }
       - name: Probar que arranca
         working-directory: tools/zk-agent
         shell: pwsh

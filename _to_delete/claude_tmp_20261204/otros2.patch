@@ -1,0 +1,41 @@
+diff --git a/.github/workflows/zk-agent-exe.yml b/.github/workflows/zk-agent-exe.yml
+index 1a07b5d..4785088 100644
+--- zk-agent-exe.yml
++++ zk-agent-exe.yml
+@@ -20,7 +20,15 @@ jobs:
+         working-directory: tools/zk-agent
+         run: >
+           pyinstaller --noconfirm --onefile --console --uac-admin
+-          --name IntermediarioEvolution --hidden-import agente intermediario.py
++          --name IntermediarioEvolution --hidden-import agente
++          --add-data "aviso_apagado.ps1;." intermediario.py
++      - name: Probar el aviso al apagar (que compile en Windows PowerShell)
++        working-directory: tools/zk-agent
++        shell: pwsh
++        run: |
++          $env:AVISO_SOLO_COMPILAR = '1'
++          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aviso_apagado.ps1
++          if ($LASTEXITCODE -ne 0) { throw 'aviso_apagado.ps1 no compila' }
+       - name: Probar que arranca
+         working-directory: tools/zk-agent
+         shell: pwsh
+diff --git a/tools/zk-agent/LEEME.md b/tools/zk-agent/LEEME.md
+index a8434eb..a9f1179 100644
+--- LEEME.md
++++ LEEME.md
+@@ -25,6 +25,15 @@ gimnasio, habla con el lector por la red local (puerto 4370) y con la plataforma
+   en hora el reloj del lector. Después de cambiar el modo, en PowerShell como administrador:
+   `Stop-ScheduledTask 'Evolution - Intermediario lector'; Start-ScheduledTask 'Evolution - Intermediario lector'` (o reiniciar la PC).
+ 
++## Aviso al apagar y energía
++
++El asistente del `.exe` además:
++
++- deja la notebook **sin suspenderse** cuando está enchufada y **sin apagarse al cerrar la tapa**;
++- instala `aviso_apagado.ps1` (arranca escondido cuando alguien entra a Windows, con un escudo al lado del reloj).
++  Si alguien apaga o reinicia, Windows frena y muestra "Molinete Evolution": hay que elegir **Cancelar**.
++  Cada intento queda en `apagados.log`.
++
+ ## Importante
+ 
+ - El programa viejo (Control Gym) tiene que quedar **cerrado**: el lector atiende una conexión por vez.

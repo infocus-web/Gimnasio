@@ -19,6 +19,8 @@ type Result = {
   unlock_id?: number | null
   /** pase de un día / invitado */
   guest?: boolean
+  /** QR del equipo (dueño, profes, recepción…) */
+  staff?: boolean
   entries_left?: number
   /** 'male' | 'female' | 'other' | null: para el saludo por voz */
   gender?: string | null
@@ -39,6 +41,7 @@ const REASONS: Record<string, string> = {
   NO_ACTIVE_MEMBERSHIP: 'No tenés un plan activo. Pasá por recepción.',
   RECENT_ENTRY: 'Ya entraste hace un momento. Si es un error, pasá por recepción.',
   TURNSTILE_OFFLINE: 'El molinete está sin conexión. Pasá por recepción.',
+  STAFF_INACTIVE: 'Tu cuenta del equipo no está activa. Hablá con administración.',
   ...PASS_DENIED,
 }
 
@@ -578,7 +581,9 @@ export function TurnstileKiosk({ gymName, storageKey, slug }: { gymName: string;
               : result.allowed
                 ? unlock === 'waiting'
                   ? 'Abriendo el molinete…'
-                  : result.guest
+                  : result.staff
+                    ? '¡Buen turno! Pasá por el molinete.'
+                    : result.guest
                     ? `Pasá por el molinete. ¡Que disfrutes el entrenamiento!${typeof result.entries_left === 'number' && result.entries_left > 0 ? ` Te ${result.entries_left === 1 ? 'queda 1 entrada' : `quedan ${result.entries_left} entradas`}.` : ''}`
                     : 'Pasá por el molinete.'
                 : result.reason === 'NETWORK'

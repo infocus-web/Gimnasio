@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import type { Route } from 'next'
-import { ExternalLink, KeyRound, Search, CalendarDays, ScanLine, UserPlus } from 'lucide-react'
+import { AlertTriangle, ExternalLink, KeyRound, Search, CalendarDays, ScanLine, UserPlus, QrCode } from 'lucide-react'
 import { Wordmark } from '@/components/Wordmark'
 import { getAdminContext, ROLE_LABELS } from '@/features/admin/context'
 import { AdminNav, SectionTabs } from '@/features/admin/AdminNav'
@@ -72,6 +72,23 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
   // Molinetes con intermediario: botón "Abrir molinete" + indicador en línea, en todas las pantallas
   const turnstiles = ctx.can('checkins.manage') ? ((await turnstileStatus(slug)) ?? []) : []
 
+  // Problemas abiertos del sistema (los detecta /api/cron/health): cartel rojo arriba de todo
+  let incidents: { id: number; kind: string; since: string | null; detail: unknown }[] = []
+  if (ctx.can('checkins.manage')) {
+    const supabase = await createClient()
+    const { data } = await supabase
+      .from('system_incidents')
+      .select('id, kind, since, detail')
+      .eq('org_id', ctx.org.id)
+      .is('resolved_at', null)
+      .order('detected_at')
+    incidents = data ?? []
+  }
+  const fmtSince = (iso: string | null) =>
+    iso
+      ? new Date(iso).toLocaleString('es-AR', { timeZone: ctx.org.timezone, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      : 'que se instaló'
+
   const initials = ctx.staff.display_name
     .split(' ')
     .filter(Boolean)
@@ -100,6 +117,12 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
             className="flex items-center gap-2 text-xs text-zinc-400 hover:text-white"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /> Ver la web pública
+          </Link>
+          <Link
+            href={`${base}/mi-pase` as Route}
+            className="flex items-center gap-2 text-xs text-zinc-400 hover:text-white"
+          >
+            <QrCode className="h-3.5 w-3.5" aria-hidden="true" /> Mi pase de ingreso
           </Link>
           <Link
             href={`/equipo/clave?next=${encodeURIComponent(base)}` as Route}
@@ -141,6 +164,12 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
                 <ExternalLink className="h-4 w-4" aria-hidden="true" /> Ver la web pública
               </Link>
               <Link
+                href={`${base}/mi-pase` as Route}
+                className="flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm text-zinc-200 hover:bg-[#3a3a3a]"
+              >
+                <QrCode className="h-4 w-4" aria-hidden="true" /> Mi pase de ingreso
+              </Link>
+              <Link
                 href={`/equipo/clave?next=${encodeURIComponent(base)}` as Route}
                 className="flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm text-zinc-200 hover:bg-[#3a3a3a]"
               >
@@ -178,6 +207,9 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
                 <TurnstileBar slug={slug} initial={turnstiles} open={openTurnstile} status={turnstileStatus} />
               </div>
             )}
+            <Link href={`${base}/mi-pase` as Route} className={iconBtn} aria-label="Mi pase de ingreso" title="Mi pase de ingreso">
+              <QrCode className="h-5 w-5" aria-hidden="true" />
+            </Link>
             {(ctx.can('schedule.manage') || ctx.can('bookings.manage')) && (
               <Link href={`${base}/agenda` as Route} className={iconBtn} aria-label="Agenda" title="Agenda">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
@@ -207,6 +239,24 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
             </div>
           </div>
         </div>
+        {incidents.length > 0 && (
+          <div role="alert" className="border-b border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-100 sm:px-6 lg:px-8">
+            {incidents.map((i) => (
+              <p key={i.id} className="flex items-start gap-2">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-white">
+                    {i.kind === 'agent_offline' ? 'El molinete está sin conexión' : 'La tablet del molinete está sin conexión'}
+                  </strong>{' '}
+                  desde {fmtSince(i.since)}.{' '}
+                  {i.kind === 'agent_offline'
+                    ? 'Revisá que la notebook de recepción esté prendida, con la tapa abierta y con internet.'
+                    : 'Revisá que la tablet esté prendida y con wifi.'}
+                </span>
+              </p>
+            ))}
+          </div>
+        )}
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <SectionTabs sections={sections} base={base} />
           {children}

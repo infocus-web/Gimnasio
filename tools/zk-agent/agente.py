@@ -35,7 +35,7 @@ from zk.exception import ZKNetworkError  # noqa: E402
 from zk.finger import Finger  # noqa: E402
 from zk.user import User  # noqa: E402
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 CICLO_SEG = 10
 APERTURAS_CADA_SEG = 1          # consulta rápida de "abrir molinete" (QR en la tablet)
 APERTURAS_SIN_TABLET_SEG = 30   # sin tablet vinculada: consulta lenta, por si se vincula
@@ -52,20 +52,59 @@ log = logging.getLogger("agente")
 
 
 # ---------------------------------------------------------------- configuración y estado
-def cargar_json(nombre, defecto):
-    ruta = os.path.join(AQUI, nombre)
-    if not os.path.exists(ruta):
-        return defecto
+def _leer(ruta):
     with open(ruta, encoding="utf-8") as f:
         return json.load(f)
 
 
-def guardar_estado(estado):
-    ruta = os.path.join(AQUI, "estado.json")
+def escribir_json_seguro(ruta, datos, indent=1):
+    """Escribe sin riesgo ante cortes de luz: archivo temporal + forzar a disco + reemplazo,
+    y deja una copia de respaldo (.bak) de la última versión buena."""
     tmp = ruta + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(estado, f, ensure_ascii=False, indent=1)
+        json.dump(datos, f, ensure_ascii=False, indent=indent)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, ruta)
+    try:
+        bak_tmp = ruta + ".bak.tmp"
+        with open(bak_tmp, "w", encoding="utf-8") as f:
+            json.dump(datos, f, ensure_ascii=False, indent=indent)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(bak_tmp, ruta + ".bak")
+    except OSError:
+        pass  # el respaldo es opcional
+
+
+def cargar_json(nombre, defecto, apartar=False):
+    """Lee un .json. Si está vacío o dañado (ej. corte de luz), usa el respaldo .bak;
+    si tampoco sirve, aparta el archivo dañado y sigue con el valor por defecto."""
+    ruta = os.path.join(AQUI, nombre)
+    if not os.path.exists(ruta) and not os.path.exists(ruta + ".bak"):
+        return defecto
+    try:
+        return _leer(ruta)
+    except (ValueError, OSError) as e:
+        log.warning("%s está dañado (%s): pruebo con el respaldo.", nombre, e)
+    try:
+        datos = _leer(ruta + ".bak")
+        log.warning("%s recuperado desde %s.bak.", nombre, nombre)
+        return datos
+    except (ValueError, OSError):
+        pass
+    if apartar and os.path.exists(ruta):
+        apartado = ruta + ".danado-" + datetime.now().strftime("%Y%m%d-%H%M%S")
+        try:
+            os.replace(ruta, apartado)
+            log.warning("%s no se pudo recuperar: lo aparté como %s y sigo desde cero.", nombre, os.path.basename(apartado))
+        except OSError:
+            pass
+    return defecto
+
+
+def guardar_estado(estado):
+    escribir_json_seguro(os.path.join(AQUI, "estado.json"), estado)
 
 
 def leer_config():
@@ -483,7 +522,7 @@ def main():
     )
     cfg = leer_config()
     plat = Plataforma(cfg)
-    estado = cargar_json("estado.json", {})
+    estado = cargar_json("estado.json", {}, apartar=True)
     una_vez = "--una-vez" in sys.argv
     log.info("Intermediario v%s · lector %s (%s) · modo %s", VERSION, cfg["numero_de_serie"], cfg["ip_lector"], cfg["modo"])
     if cfg["modo"] == "lectura":

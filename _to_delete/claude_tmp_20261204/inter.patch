@@ -1,0 +1,103 @@
+diff --git a/tools/zk-agent/intermediario.py b/tools/zk-agent/intermediario.py
+index 24ca5ca..1a0da1f 100644
+--- a/tools/zk-agent/intermediario.py
++++ b/tools/zk-agent/intermediario.py
+@@ -18,6 +18,9 @@ DESTINO = r"C:\Evolution\Intermediario"
+ EXE = "IntermediarioEvolution.exe"
+ TAREA = "Evolution - Intermediario lector"
+ TAREA_VIGIA = "Evolution - Intermediario lector (vigia)"
++AVISO_PS1 = "aviso_apagado.ps1"
++AVISO_RUN = "Evolution - Aviso al apagar"
++RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+ DEFECTO = {
+     "servidor": "https://evolution-fitness-gym-liart.vercel.app",
+     "numero_de_serie": "AEWD182260360",
+@@ -118,10 +121,64 @@ def instalar_tareas(exe):
+     return True
+ 
+ 
++def comando_aviso():
++    ps1 = os.path.join(DESTINO, AVISO_PS1)
++    return f'powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{ps1}"'
++
++
++def instalar_aviso():
++    """Aviso al apagar: arranca escondido cada vez que alguien entra a Windows."""
++    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
++    origen = os.path.join(base, AVISO_PS1)
++    if not os.path.exists(origen):
++        print("(No se encontró el aviso al apagar dentro del programa: se sigue sin él.)")
++        return False
++    with open(origen, encoding="utf-8") as f:
++        texto = f.read()
++    # PowerShell 5 necesita la marca UTF-8 (BOM) para leer bien los acentos
++    with open(os.path.join(DESTINO, AVISO_PS1), "w", encoding="utf-8-sig") as f:
++        f.write(texto)
++    try:
++        import winreg
++        with winreg.CreateKeyEx(winreg.HKEY_LOCAL_MACHINE, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
++            winreg.SetValueEx(k, AVISO_RUN, 0, winreg.REG_SZ, comando_aviso())
++    except OSError as e:
++        print(f"No se pudo dejar el aviso al apagar en el arranque de Windows: {e}")
++        return False
++    # Que ya quede activo en esta sesión, sin esperar a reiniciar
++    subprocess.Popen(comando_aviso(), creationflags=0x08000000 | 0x00000008)  # sin ventana, separado
++    return True
++
++
++def quitar_aviso():
++    try:
++        import winreg
++        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
++            winreg.DeleteValue(k, AVISO_RUN)
++    except OSError:
++        pass
++
++
++def configurar_energia():
++    """Enchufada: nunca suspender ni hibernar. Con la tapa cerrada: no hacer nada."""
++    cmds = [
++        ["powercfg", "/change", "standby-timeout-ac", "0"],
++        ["powercfg", "/change", "hibernate-timeout-ac", "0"],
++        ["powercfg", "/setacvalueindex", "SCHEME_CURRENT", "SUB_BUTTONS", "LIDACTION", "0"],
++        ["powercfg", "/setdcvalueindex", "SCHEME_CURRENT", "SUB_BUTTONS", "LIDACTION", "0"],
++        ["powercfg", "/setactive", "SCHEME_CURRENT"],
++    ]
++    ok = True
++    for c in cmds:
++        ok = subprocess.run(c, capture_output=True).returncode == 0 and ok
++    return ok
++
++
+ def desinstalar():
+     detener()
+     schtasks("/Delete", "/F", "/TN", TAREA)
+     schtasks("/Delete", "/F", "/TN", TAREA_VIGIA)
++    quitar_aviso()
+     print("Intermediario detenido y quitado del arranque de Windows.")
+     print(f"(La carpeta {DESTINO} queda con su configuración y registro.)")
+ 
+@@ -179,6 +236,8 @@ def asistente():
+         print(f"  · copia el programa a {DESTINO}")
+         print("  · prueba la conexión con el lector y con la plataforma")
+         print("  · lo deja corriendo y arrancando solo con Windows (aunque nadie inicie sesión)")
++        print("  · deja la notebook sin suspenderse (enchufada) ni apagarse al cerrar la tapa")
++        print("  · avisa y pregunta si alguien intenta apagar o reiniciar la notebook")
+         print("\nAntes: CERRÁ Control Gym (el lector atiende una sola conexión a la vez).")
+         cfg = configurar(dict(DEFECTO))
+ 
+@@ -193,8 +252,14 @@ def asistente():
+         return pausa()
+     if not instalar_tareas(exe):
+         return pausa()
++    energia = configurar_energia()
++    aviso = instalar_aviso()
+     titulo("Listo")
+     print(f"El intermediario quedó corriendo en modo '{cfg['modo']}' y arranca solo con Windows.")
++    print("Energía: " + ("enchufada no se suspende y la tapa cerrada no la apaga." if energia
++                         else "no se pudo cambiar: configurala a mano (Suspender: Nunca)."))
++    if aviso:
++        print("Aviso al apagar: activo (escudo en la barra, al lado del reloj).")
+     print("En Panel → Accesos tiene que aparecer 'Conectado'.")
+     print(f"Para cambiar algo, volvé a abrir {os.path.join(DESTINO, EXE)} como administrador.")
+     pausa()

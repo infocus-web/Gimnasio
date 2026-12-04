@@ -2819,6 +2819,45 @@ export type Database = {
           },
         ]
       }
+      system_incidents: {
+        Row: {
+          id: number
+          org_id: string
+          device_id: string | null
+          kind: string
+          since: string | null
+          detected_at: string
+          resolved_at: string | null
+          notified_at: string | null
+          resolved_notified_at: string | null
+          detail: Json
+        }
+        Insert: {
+          id?: number
+          org_id: string
+          device_id?: string | null
+          kind: string
+          since?: string | null
+          detected_at?: string
+          resolved_at?: string | null
+          notified_at?: string | null
+          resolved_notified_at?: string | null
+          detail?: Json
+        }
+        Update: {
+          id?: number
+          org_id?: string
+          device_id?: string | null
+          kind?: string
+          since?: string | null
+          detected_at?: string
+          resolved_at?: string | null
+          notified_at?: string | null
+          resolved_notified_at?: string | null
+          detail?: Json
+        }
+        Relationships: []
+      }
       staff: {
         Row: {
           active: boolean
@@ -3455,6 +3494,9 @@ export type Database = {
       engagement_generate: { Args: { p_kinds?: string[] | null }; Returns: Json }
       engagement_freeze_tick: { Args: never; Returns: number }
       message_outbox_claim: { Args: { p_limit?: number }; Returns: Json }
+      system_health_tick: { Args: never; Returns: Json }
+      system_incidents_pending: { Args: never; Returns: Json }
+      system_incident_mark: { Args: { p_id: number; p_phase: string }; Returns: undefined }
       message_outbox_mark: {
         Args: { p_id: number; p_ok: boolean; p_error?: string | null; p_retry?: boolean; p_provider_id?: string | null }
         Returns: undefined
@@ -3902,6 +3944,10 @@ export type Database = {
       }
       get_checkin_token: {
         Args: { p_member_id?: string; p_org_id?: string }
+        Returns: Json
+      }
+      get_staff_checkin_token: {
+        Args: { p_org_id: string }
         Returns: Json
       }
       link_existing_user: {
