@@ -16753,7 +16753,7 @@
       "file_type": "code",
       "norm_label": "sectiontabs()",
       "source_file": "platform/src/features/admin/AdminNav.tsx",
-      "source_location": "L85"
+      "source_location": "L94"
     },
     {
       "id": "platform_src_features_admin_sections_buildadminsections",
@@ -54290,7 +54290,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "platform/src/features/admin/AdminNav.tsx",
-      "source_location": "L87",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -55994,7 +55994,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "platform/src/features/admin/HelpVideoButton.tsx",
-      "source_location": "L80",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -56006,7 +56006,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "platform/src/features/admin/HelpVideoButton.tsx",
-      "source_location": "L81",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -127609,17 +127609,6 @@
     },
     {
       "source": "platform_src_features_admin_adminnav",
-      "target": "platform_src_features_admin_adminnav_sectiontabs",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "platform/src/features/admin/AdminNav.tsx",
-      "source_location": "L85",
-      "weight": 1.0
-    },
-    {
-      "source": "platform_src_features_admin_adminnav",
       "target": "platform_src_features_admin_adminnav_icons",
       "relation": "contains",
       "_origin": "ast",
@@ -127627,6 +127616,17 @@
       "confidence_score": 1.0,
       "source_file": "platform/src/features/admin/AdminNav.tsx",
       "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "platform_src_features_admin_adminnav",
+      "target": "platform_src_features_admin_adminnav_sectiontabs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "platform/src/features/admin/AdminNav.tsx",
+      "source_location": "L94",
       "weight": 1.0
     },
     {
@@ -155887,5 +155887,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "06154e56b43369ed0f0f65da77426f6e7c23a94f"
+  "built_at_commit": "48a7fce566d9121e0e9a7bb29f5109ff4b6b701d"
 }

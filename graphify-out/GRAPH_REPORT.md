@@ -1,7 +1,7 @@
 # Graph Report - Gimnasio  (2026-12-04)
 
 ## Corpus Check
-- 532 files · ~5,605,004 words
+- 532 files · ~5,605,076 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `06154e56`
+- Built from commit: `48a7fce5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -870,7 +870,7 @@ Cohesion: 0.67
 Nodes (3): tailwindcss@^4.3.3, tailwindcss, tailwindcss@^4.3.3
 
 ## Knowledge Gaps
-- **649 isolated node(s):** `Item`, `Item`, `MenuRow`, `Report`, `Props` (+644 more)
+- **649 isolated node(s):** `ICONS`, `Props`, `Variant`, `BuffetCategory`, `BuffetDay` (+644 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1296 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -878,12 +878,12 @@ Nodes (3): tailwindcss@^4.3.3, tailwindcss, tailwindcss@^4.3.3
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `AdminForms.tsx`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `Portal.tsx`, `AssessmentView.tsx`, `camaras/page.tsx`, `errorText`, `MemberDetail.tsx`, `ReceptionScreen.tsx`, `src/components/ui.tsx`, `ActiveWorkout.tsx`, `ref_lucide_react`, `[org]/page.tsx`, `app-ios/package.json`, `Button`, `index.tsx`, `retention.ts`, `pantallas/page.tsx`, `platform.ts`, `[sessionId]/page.tsx`, `App.tsx`, `app-ios/src/components/ui.tsx`, `AuthProvider.tsx`, `PassScreen.tsx`, `payments/actions.ts`, `useMember`, `labels.ts`, `yo/YoScreen.tsx`, `PeakHours.tsx`, `clases.tsx`, `HelpVideoButton.tsx`, `createClient`, `WebEditor.tsx`, `TodayLive.tsx`, `server.ts`, `Dashboard.tsx`, `_claude_tmp/YoScreen.tsx`, `login/page.tsx`, `ScheduleForms.tsx`, `MachineForms.tsx`, `next`, `pantalla-tv-descartada/page.tsx`?**
-  _High betweenness centrality (0.089) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Why does `next` connect `next` to `app/buffet/page.tsx`, `AdminForms.tsx`, `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `camaras/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `createClient`, `react`, `ReceptionScreen.tsx`, `ActiveWorkout.tsx`, `accesos/page.tsx`, `ref_lucide_react`, `padron-actions.ts`, `[org]/page.tsx`, `assessment-actions.ts`, `retention.ts`, `pantallas/page.tsx`, `platform.ts`, `[sessionId]/page.tsx`, `platform/package.json`, `shared.ts`, `PassScreen.tsx`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `messages/route.ts`, `dependencies`, `useMember`, `labels.ts`, `yo/YoScreen.tsx`, `[...path]/route.ts`, `PeakHours.tsx`, `comunicacion/page.tsx`, `createClient`, `createAdminClient`, `server.ts`, `_claude_tmp/YoScreen.tsx`, `login/page.tsx`, `retention-actions.ts`, `ScheduleForms.tsx`, `template-actions.ts`, `mpConfigured`, `access-plus/actions.ts`, `floor/actions.ts`, `MachineForms.tsx`, `pantalla-tv-descartada/page.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Why does `createClient()` connect `createClient` to `app/buffet/page.tsx`, `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `camaras/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `formObject`, `accesos/page.tsx`, `ref_lucide_react`, `padron-actions.ts`, `[org]/page.tsx`, `assessment-actions.ts`, `pantallas/page.tsx`, `engagement/actions.ts`, `[sessionId]/page.tsx`, `shared.ts`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `labels.ts`, `billing-actions.ts`, `comunicacion/page.tsx`, `createClient`, `TodayLive.tsx`, `createAdminClient`, `server.ts`, `retention-actions.ts`, `login/page.tsx`, `access-plus/actions.ts`, `ScheduleForms.tsx`, `template-actions.ts`, `mpConfigured`, `floor/actions.ts`, `MachineForms.tsx`, `next`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **What connects `Item`, `Item`, `MenuRow` to the rest of the system?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **What connects `ICONS`, `Props`, `Variant` to the rest of the system?**
   _649 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app/buffet/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.10299003322259136 - nodes in this community are weakly interconnected._

@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "platform/src/app/[org]/admin/layout.tsx": {
-    "mtime": 1796400800.0872097,
-    "seen": 1796401191.8428822,
-    "ast_hash": "d094881773db42b6f7d72fd1b5ae438f",
+    "mtime": 1796401244.269106,
+    "seen": 1796402349.2027526,
+    "ast_hash": "1b089a5da64262bb037042ee87e3eecc",
     "semantic_hash": ""
   },
   "platform/src/app/[org]/admin/loading.tsx": {
@@ -900,10 +900,10 @@
     "semantic_hash": ""
   },
   "platform/src/features/admin/AdminNav.tsx": {
-    "mtime": 1794616090.3370454,
-    "seen": 1794664507.5086498,
-    "ast_hash": "4287728360c5eae73c4bd57951661d7e",
-    "semantic_hash": "4287728360c5eae73c4bd57951661d7e"
+    "mtime": 1796401244.2958188,
+    "seen": 1796402349.2027526,
+    "ast_hash": "16399c4d336b366dbf3e81889183c321",
+    "semantic_hash": ""
   },
   "platform/src/features/admin/AssessmentForms.tsx": {
     "mtime": 1793676082.0908134,
@@ -2262,10 +2262,10 @@
     "semantic_hash": "c5ccf874f4d8b3e6a549dab25ec90274"
   },
   "platform/src/features/admin/HelpVideoButton.tsx": {
-    "mtime": 1794365816.1288767,
-    "seen": 1794664507.5086498,
-    "ast_hash": "e861fe8bf2b87d10f2b1808955ac2943",
-    "semantic_hash": "e861fe8bf2b87d10f2b1808955ac2943"
+    "mtime": 1796401244.312844,
+    "seen": 1796402349.2027526,
+    "ast_hash": "2315fe1a296fc184878bc46ced2ee026",
+    "semantic_hash": ""
   },
   "platform/src/features/admin/KioskSlideEditor.tsx": {
     "mtime": 1794609813.9458516,
@@ -3876,9 +3876,9 @@
     "semantic_hash": ""
   },
   "platform/src/features/admin/StaffPassButton.tsx": {
-    "mtime": 1796400800.0450928,
-    "seen": 1796401191.843885,
-    "ast_hash": "9499ed139f980abac24a7a56557548e8",
+    "mtime": 1796401244.3033261,
+    "seen": 1796402349.2027526,
+    "ast_hash": "a11e65e3798423a2d76031de790dac50",
     "semantic_hash": ""
   }
 }
