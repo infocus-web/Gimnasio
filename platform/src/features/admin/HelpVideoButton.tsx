@@ -40,7 +40,8 @@ export function HelpVideoButton() {
       <button
         type="button"
         onClick={open}
-        className="fixed bottom-5 right-5 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-black shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97] motion-reduce:transition-none"
+        style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
+        className="fixed right-5 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-5 text-sm font-bold text-black shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97] motion-reduce:transition-none"
       >
         <CirclePlay className="h-5 w-5" aria-hidden="true" />
         ¿Cómo se usa?

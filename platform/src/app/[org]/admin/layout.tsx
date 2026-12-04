@@ -136,7 +136,10 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
       </aside>
 
       {/* Encabezado (celular) */}
-      <header className="sticky top-0 z-30 border-b border-[#2c2c2c] bg-black/90 backdrop-blur-md lg:hidden">
+      <header
+        className="sticky top-0 z-30 border-b border-[#2c2c2c] bg-black/90 backdrop-blur-md lg:hidden"
+        style={{ paddingTop: 'env(safe-area-inset-top)', paddingLeft: 'env(safe-area-inset-left)', paddingRight: 'env(safe-area-inset-right)' }}
+      >
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <Link href={base as Route} className="min-w-0">
             <Wordmark name={ctx.org.name} size="sm" />
@@ -258,7 +261,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
             ))}
           </div>
         )}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:py-8">
           <SectionTabs sections={sections} base={base} />
           {children}
         </main>

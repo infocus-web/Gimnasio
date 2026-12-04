@@ -25,7 +25,11 @@ export function AdminNav({ sections, base, variant }: { sections: AdminSection[]
 
   if (variant === 'bar') {
     return (
-      <nav aria-label="Panel" className="flex gap-1.5 overflow-x-auto px-3 pb-3">
+      <div className="relative">
+      <nav
+        aria-label="Panel"
+        className="flex gap-1.5 overflow-x-auto overscroll-x-contain px-3 pb-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {sections.map((s) => {
           const first = s.tabs[0]
           if (!first) return null
@@ -45,7 +49,12 @@ export function AdminNav({ sections, base, variant }: { sections: AdminSection[]
             </Link>
           )
         })}
+        {/* margen al final: Safari ignora el padding derecho en las filas que se deslizan */}
+        <span className="w-1.5 shrink-0" aria-hidden="true" />
       </nav>
+      {/* degradé a la derecha: avisa que hay más botones deslizando */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black to-transparent" aria-hidden="true" />
+      </div>
     )
   }
 
