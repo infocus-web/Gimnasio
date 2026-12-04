@@ -8,6 +8,7 @@ import { getAdminContext, ROLE_LABELS } from '@/features/admin/context'
 import { AdminNav, SectionTabs } from '@/features/admin/AdminNav'
 import { buildAdminSections } from '@/features/admin/sections'
 import { HelpVideoButton } from '@/features/admin/HelpVideoButton'
+import { StaffPassButton } from '@/features/admin/StaffPassButton'
 import { SignOutButton } from '@/features/member/SignOutButton'
 import { getStaffContext } from '@/lib/member-context'
 import { createClient } from '@/lib/supabase/server'
@@ -262,6 +263,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
           {children}
         </main>
         <HelpVideoButton />
+        <StaffPassButton href={`${base}/mi-pase`} />
       </div>
     </div>
   )
