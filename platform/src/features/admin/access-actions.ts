@@ -177,3 +177,33 @@ export async function openTurnstile(slug: string, deviceId: string, _prev: Actio
   }
   return { message: 'Se envió la orden pero no llegó la confirmación. Fijate si se abrió.' }
 }
+
+export type TurnstileStatus = { id: string; name: string; online: boolean; seenAt: string | null }
+
+/**
+ * Estado de los molinetes con intermediario (para el indicador "en línea" del panel).
+ * En línea = el intermediario de la PC avisó en los últimos 45 s (mismo criterio que la base).
+ */
+export async function turnstileStatus(slug: string): Promise<TurnstileStatus[] | null> {
+  const ctx = await getAdminContext(slug)
+  if (!ctx?.can('checkins.manage')) return null
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .from('access_devices')
+    .select('id, name, info')
+    .eq('org_id', ctx.org.id)
+    .eq('active', true)
+    .order('created_at')
+  if (error) return null
+  return (data ?? [])
+    .map((d) => {
+      const info = (d.info ?? {}) as { agent_token_at?: string; agent_seen_at?: string }
+      return { d, info }
+    })
+    .filter(({ info }) => info.agent_token_at)
+    .map(({ d, info }) => {
+      const seenAt = info.agent_seen_at ?? null
+      const online = !!seenAt && Date.now() - new Date(seenAt).getTime() < 45_000
+      return { id: d.id as string, name: d.name as string, online, seenAt }
+    })
+}

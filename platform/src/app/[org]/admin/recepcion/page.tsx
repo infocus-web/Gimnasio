@@ -3,8 +3,6 @@ import type { Metadata, Route } from 'next'
 import { CalendarClock, Cake, FileWarning } from 'lucide-react'
 import { getAdminContext } from '@/features/admin/context'
 import { createClient } from '@/lib/supabase/server'
-import { OpenTurnstileButton } from '@/features/admin/AccessForms'
-import { openTurnstile } from '@/features/admin/access-actions'
 import { todayYMD } from '@/features/admin/format'
 import { ReceptionScreen } from './ReceptionScreen'
 import { MusicControl } from '@/features/floor/MusicControl'
@@ -28,9 +26,7 @@ export default async function RecepcionPage({ params }: PageProps<'/[org]/admin/
   const now = new Date()
   const in7 = new Date(now.getTime() + 7 * 86_400_000)
 
-  const [{ data: turnstiles }, { data: expiring }, { data: births }, { count: noCert }] = await Promise.all([
-    // Molinetes con intermediario: botón para abrir a mano
-    supabase.from('access_devices').select('id, name, info').eq('org_id', ctx.org.id).eq('active', true).order('created_at'),
+  const [{ data: expiring }, { data: births }, { count: noCert }] = await Promise.all([
     // Planes que vencen en los próximos 7 días
     supabase
       .from('member_directory')
@@ -51,7 +47,6 @@ export default async function RecepcionPage({ params }: PageProps<'/[org]/admin/
       .eq('status', 'active')
       .eq('has_medical_cert', false),
   ])
-  const openers = (turnstiles ?? []).filter((d) => (d.info as { agent_token_at?: string } | null)?.agent_token_at)
   const md = today.slice(5)
   const birthdays = (births ?? []).filter((b) => b.birth_date?.slice(5) === md)
   const daysLeft = (iso: string) => Math.max(0, Math.ceil((new Date(iso).getTime() - now.getTime()) / 86_400_000))
@@ -127,17 +122,6 @@ export default async function RecepcionPage({ params }: PageProps<'/[org]/admin/
           <h1 className="text-2xl font-extrabold text-white">Recepción</h1>
           <p className="text-sm text-zinc-400">Escaneá el QR del socio o buscalo por nombre, DNI o N° de socio.</p>
         </div>
-        {openers.length > 0 && (
-          <div className="flex flex-wrap items-start gap-3">
-            {openers.map((d) => (
-              <OpenTurnstileButton
-                key={d.id}
-                action={openTurnstile.bind(null, slug, d.id)}
-                label={openers.length > 1 ? `Abrir ${d.name}` : 'Abrir molinete'}
-              />
-            ))}
-          </div>
-        )}
       </div>
       <ReceptionScreen
         slug={slug}

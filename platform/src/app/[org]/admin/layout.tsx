@@ -11,6 +11,8 @@ import { HelpVideoButton } from '@/features/admin/HelpVideoButton'
 import { SignOutButton } from '@/features/member/SignOutButton'
 import { getStaffContext } from '@/lib/member-context'
 import { createClient } from '@/lib/supabase/server'
+import { TurnstileBar } from '@/features/admin/TurnstileBar'
+import { openTurnstile, turnstileStatus } from '@/features/admin/access-actions'
 
 export default async function AdminLayout({ children, params }: LayoutProps<'/[org]/admin'>) {
   const { org: slug } = await params
@@ -67,6 +69,9 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
   }
   const sections = buildAdminSections(ctx, base, { pendingRequests })
 
+  // Molinetes con intermediario: botón "Abrir molinete" + indicador en línea, en todas las pantallas
+  const turnstiles = ctx.can('checkins.manage') ? ((await turnstileStatus(slug)) ?? []) : []
+
   const initials = ctx.staff.display_name
     .split(' ')
     .filter(Boolean)
@@ -112,6 +117,11 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
           <Link href={base as Route} className="min-w-0">
             <Wordmark name={ctx.org.name} size="sm" />
           </Link>
+          {turnstiles.length > 0 && (
+            <div className="ml-auto">
+              <TurnstileBar slug={slug} initial={turnstiles} open={openTurnstile} status={turnstileStatus} compact />
+            </div>
+          )}
           {/* Menú de la cuenta en el celular (en la compu está en la barra lateral) */}
           <details className="relative">
             <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-2 rounded-full bg-[#2c2c2c] py-1 pl-1 pr-3 text-xs text-zinc-300 [&::-webkit-details-marker]:hidden">
@@ -163,6 +173,11 @@ export default async function AdminLayout({ children, params }: LayoutProps<'/[o
             <span />
           )}
           <div className="ml-auto flex items-center gap-2">
+            {turnstiles.length > 0 && (
+              <div className="mr-2">
+                <TurnstileBar slug={slug} initial={turnstiles} open={openTurnstile} status={turnstileStatus} />
+              </div>
+            )}
             {(ctx.can('schedule.manage') || ctx.can('bookings.manage')) && (
               <Link href={`${base}/agenda` as Route} className={iconBtn} aria-label="Agenda" title="Agenda">
                 <CalendarDays className="h-5 w-5" aria-hidden="true" />
