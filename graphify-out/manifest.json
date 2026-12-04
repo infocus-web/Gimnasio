@@ -516,9 +516,9 @@
     "semantic_hash": "1a83fa33318fe1e20781564f969c45a9"
   },
   "platform/src/app/[org]/molinete/TurnstileKiosk.tsx": {
-    "mtime": 1796393598.9988515,
-    "seen": 1796399910.4857204,
-    "ast_hash": "4b9ff9d0d2914e57b10fc7fef837b078",
+    "mtime": 1796403183.4688118,
+    "seen": 1796403685.5679207,
+    "ast_hash": "32f7c7ab7516164cfe236942abfc84e8",
     "semantic_hash": ""
   },
   "platform/src/app/[org]/molinete/page.tsx": {
@@ -2952,9 +2952,9 @@
     "semantic_hash": ""
   },
   "app-ios/GUIA-APP-STORE.md": {
-    "mtime": 1794365781.5671868,
-    "seen": 1794664892.3132975,
-    "ast_hash": "e1e5d685b8edfb13f283ea9c12cfce42",
+    "mtime": 1796403170.8682017,
+    "seen": 1796403685.5679207,
+    "ast_hash": "59adea0e9e02cd77f1cbe722aac00e89",
     "semantic_hash": ""
   },
   "docs/brief-etapa-ideas.md": {
@@ -3879,6 +3879,12 @@
     "mtime": 1796401244.3033261,
     "seen": 1796402349.2027526,
     "ast_hash": "a11e65e3798423a2d76031de790dac50",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/0069_turnstile_15s.sql": {
+    "mtime": 1796403170.8542023,
+    "seen": 1796403685.5679207,
+    "ast_hash": "1812b865dc4b8f952bc1e19e2155a980",
     "semantic_hash": ""
   }
 }

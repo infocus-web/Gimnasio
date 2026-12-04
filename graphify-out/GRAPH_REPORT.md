@@ -1,42 +1,42 @@
 # Graph Report - Gimnasio  (2026-12-04)
 
 ## Corpus Check
-- 532 files · ~5,605,076 words
+- 533 files · ~5,606,520 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3673 nodes · 9680 edges · 246 communities (158 shown, 34 thin omitted)
+- 3690 nodes · 9697 edges · 253 communities (164 shown, 35 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48a7fce5`
+- Built from commit: `6495bee1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - app/buffet/page.tsx
-- AdminForms.tsx
+- menu/page.tsx
 - agente.py
 - 0028_engagement.sql
 - buffet/actions.ts
 - 0005_platform_core.sql
 - dbMessage
 - inscripcion/page.tsx
-- admin/layout.tsx
-- pizarra/page.tsx
+- member-context.ts
+- board.ts
 - 0031_floor_owner.sql
-- getPublicGym
+- PadronForm.tsx
 - Portal.tsx
-- RatesForm.tsx
+- recepcion/page.tsx
 - camaras.py
 - AssessmentView.tsx
-- camaras/page.tsx
+- TurnstileKiosk.tsx
 - negocio/page.tsx
 - errorText
-- createClient
+- getAdminContext
 - _lib.ts
-- react
+- admin/ui.tsx
 - formObject
 - inter.py
 - expo
@@ -53,10 +53,10 @@
 - ActiveWorkout.tsx
 - 0014_payments_schedule_mfa.sql
 - 0052_buffet.sql
-- accesos/page.tsx
-- ref_lucide_react
-- padron-actions.ts
-- [org]/page.tsx
+- createClient
+- next
+- pases/page.tsx
+- pagar/page.tsx
 - VideoRTC
 - app-ios/package.json
 - public.payment_ledger
@@ -67,9 +67,9 @@
 - index.tsx
 - retention.ts
 - pantallas/page.tsx
-- engagement/actions.ts
+- Card
 - intermediario.py
-- platform.ts
+- ClassSchedule.tsx
 - [sessionId]/page.tsx
 - 0007_training_automation.sql
 - App.tsx
@@ -78,8 +78,8 @@
 - public.org_report
 - platform/package.json
 - steps
-- shared.ts
-- PassScreen.tsx
+- ConfirmAction.tsx
+- platform.ts
 - 0013_admin_panel.sql
 - 0020_access_devices.sql
 - package.json
@@ -88,9 +88,9 @@
 - compilerOptions
 - routine/route.ts
 - payments/actions.ts
-- messages/route.ts
+- health/route.ts
 - 0018_audit_fixes.sql
-- mercadopago.ts
+- pizarra/page.tsx
 - dependencies
 - scoring.ts
 - public.turnstile_scan
@@ -99,7 +99,7 @@
 - useMember
 - Servicio
 - labels.ts
-- yo/YoScreen.tsx
+- shared.ts
 - billing-actions.ts
 - [...path]/route.ts
 - 0050_tv_pair_and_class_boards.sql
@@ -109,10 +109,10 @@
 - 0038_public_signup.sql
 - clases.tsx
 - HelpVideoButton.tsx
-- createClient
+- ref_lucide_react
 - public.class_sessions_availability
 - 0033_product_costs.sql
-- health/route.ts
+- comunicacion/retos/page.tsx
 - TodayLive.tsx
 - public.access_devices
 - 0041_member_password_login.sql
@@ -124,14 +124,14 @@
 - public.floor_tv_settings
 - social.ts
 - _claude_tmp/YoScreen.tsx
-- login/page.tsx
-- access-plus/actions.ts
+- login/LoginForm.tsx
+- TvScreen.tsx
 - ScheduleForms.tsx
 - test.check
 - public.agent_call
 - scenario_engagement.sql
 - (tabs)/_layout.tsx
-- MachineForms.tsx
+- useActionForm
 - 0034_trainer_tools.sql
 - public.public_gym_profile
 - public.members
@@ -148,11 +148,11 @@
 - public.message_outbox
 - public.member_delete
 - stub_supabase.sql
-- 0056_mp_subscriptions.sql
+- public.turnstile_scan
 - 0042_signup_link_on_confirm.sql
 - vercel.json
 - public.access_device_query_users
-- Card
+- CoachForms.tsx
 - platform/vercel.json
 - 0044_kiosk_pair_code.sql
 - 0048_kiosk_slides.sql
@@ -184,9 +184,10 @@
 - public.members
 - public.floor_settings
 - public.buffet_items
+- [org]/page.tsx
 - Hijo
 - os
-- comunicacion/page.tsx
+- AdminNav.tsx
 - private.mp_surcharge
 - Cámaras (PC del gimnasio)
 - public.rename_room
@@ -194,16 +195,22 @@
 - WebEditor.tsx
 - public.rename_room
 - createAdminClient
-- server.ts
+- productos/page.tsx
 - period.ts
 - 0068_staff_qr_pass.sql
-- retention-actions.ts
-- public.system_incidents_pending
+- App de iPhone "Evolution Fitness": cómo publicarla en el App Store
+- ProductForm.tsx
+- login/actions.ts
+- server.ts
+- carta/page.tsx
 - scale-csv.ts
-- template-actions.ts
-- mpConfigured
+- TemplatesManager.tsx
+- PlanHoursForm.tsx
+- music/route.ts
 - floor/actions.ts
-- next
+- FriendPromoForm.tsx
+- sitemap.ts
+- robots.ts
 - Intermediario del lector (PC del gimnasio)
 - Intermediario del lector (PC del gimnasio)
 - tailwindcss
@@ -227,23 +234,23 @@
   platform/package.json → package.json
 - `@types/react@^19.2.18` --declares--> `@types/react`  [EXTRACTED]
   platform/package.json → package.json
-- `SignupInfo` --calls--> `createAdminClient()`  [EXTRACTED]
-  platform/src/features/payments/signup.ts → platform/src/lib/supabase/admin.ts
-- `MiniForm()` --calls--> `useActionForm()`  [EXTRACTED]
-  platform/src/features/buffet/AdminForms.tsx → platform/src/features/admin/ui.tsx
+- `MemberContext` --references--> `FamilyMember`  [EXTRACTED]
+  platform/src/lib/member-context.ts → platform/src/types/platform.ts
+- `confirm()` --calls--> `createClient()`  [EXTRACTED]
+  platform/src/app/auth/confirm/page.tsx → platform/src/lib/supabase/server.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (246 total, 34 thin omitted)
+## Communities (253 total, 35 thin omitted)
 
 ### Community 0 - "app/buffet/page.tsx"
-Cohesion: 0.10
-Nodes (34): BuffetPage(), dynamic, metadata, metadata, BuffetPublicPage(), generateMetadata(), revalidate, Props (+26 more)
+Cohesion: 0.13
+Nodes (31): BuffetPage(), dynamic, metadata, BuffetPublicPage(), generateMetadata(), revalidate, Props, STYLES (+23 more)
 
-### Community 1 - "AdminForms.tsx"
-Cohesion: 0.10
-Nodes (34): BuffetSettingsPage(), metadata, asInput(), BuffetMenuPage(), Item, MenuRow, metadata, BuffetOrdersPage() (+26 more)
+### Community 1 - "menu/page.tsx"
+Cohesion: 0.13
+Nodes (24): BuffetSettingsPage(), metadata, asInput(), BuffetMenuPage(), Item, MenuRow, metadata, BuffetOrdersPage() (+16 more)
 
 ### Community 2 - "agente.py"
 Cohesion: 0.07
@@ -254,44 +261,44 @@ Cohesion: 0.05
 Nodes (42): isl, lateral, private.engagement_on_membership_member, private.engagement_on_org, private.engagement_on_payment, runs, membership_members_engagement, organizations_engagement_seed (+34 more)
 
 ### Community 4 - "buffet/actions.ts"
-Cohesion: 0.18
-Nodes (24): asInput(), BuffetCartaPage(), Item, metadata, BUFFET_ERRORS, buffetCtx(), buffetMessage(), cancelBuffetOrder() (+16 more)
+Cohesion: 0.23
+Nodes (21): addBuffetPayout(), BUFFET_ERRORS, buffetCtx(), buffetMessage(), cancelBuffetOrder(), CheckoutInfo, checkoutUrl(), clean() (+13 more)
 
 ### Community 5 - "0005_platform_core.sql"
 Cohesion: 0.07
 Nodes (46): public.members_create_secret, public.members_guard, public.membership_members_guard, public.memberships_emit_events, public.staff_guard, members_create_secret, members_guard, members_touch (+38 more)
 
 ### Community 6 - "dbMessage"
-Cohesion: 0.19
-Nodes (22): addProgramExercise(), addWorkoutDay(), assignProgram(), assignProgramToMany(), assignTrainer(), ATTENDANCE_ERRORS, coach(), createExercise() (+14 more)
+Cohesion: 0.12
+Nodes (36): metadata, metadata, ProgramBuilder(), addProgramExercise(), addWorkoutDay(), assignProgram(), assignProgramToMany(), assignTrainer() (+28 more)
 
 ### Community 7 - "inscripcion/page.tsx"
-Cohesion: 0.09
-Nodes (23): platform_src_app_globals, metadata, SITE, viewport, dynamic, dynamic, ExistingMemberPage(), generateMetadata() (+15 more)
-
-### Community 8 - "admin/layout.tsx"
-Cohesion: 0.11
-Nodes (27): AdminLayout(), MemberAppLayout(), Wordmark(), turnstileStatus, AdminNav(), ICONS, SectionTabs(), Permission (+19 more)
-
-### Community 9 - "pizarra/page.tsx"
 Cohesion: 0.05
-Nodes (84): BoardPage(), metadata, metadata, dynamic, json(), POST(), dynamic, json() (+76 more)
+Nodes (52): platform_src_app_globals, metadata, SITE, viewport, metadata, dynamic, generateMetadata(), SignupPage() (+44 more)
+
+### Community 8 - "member-context.ts"
+Cohesion: 0.16
+Nodes (15): GuestsPage(), metadata, MemberAppLayout(), Wordmark(), MemberNav(), TABS, MemberProvider(), SurveyPrompt() (+7 more)
+
+### Community 9 - "board.ts"
+Cohesion: 0.10
+Nodes (37): BoardInput, BoardEditor(), imageToJpeg(), TimerMode, BoardScreen(), LiveBoard, BoardItem, BoardsPanel() (+29 more)
 
 ### Community 10 - "0031_floor_owner.sql"
 Cohesion: 0.06
 Nodes (31): public.program_exercises, public.program_workouts, machines_touch, private.can_manage_floor(), private.machine_code(), public.ai_routine_create_draft(), public.ai_routine_usage(), public.ai_usage_log (+23 more)
 
-### Community 11 - "getPublicGym"
-Cohesion: 0.13
-Nodes (18): generateMetadata(), metadata, TurnstilePage(), viewport, metadata, PadronPage(), metadata, PrivacyPage() (+10 more)
+### Community 11 - "PadronForm.tsx"
+Cohesion: 0.43
+Nodes (6): F(), PadronForm(), Submit(), metadata, PadronPage(), KeepValues()
 
 ### Community 12 - "Portal.tsx"
 Cohesion: 0.11
 Nodes (32): QrImage(), cx(), Spinner(), VideoPlayer(), videoThumb(), WeekSchedule(), fmtDateLong(), fmtTime() (+24 more)
 
-### Community 13 - "RatesForm.tsx"
-Cohesion: 0.14
-Nodes (15): metadata, PlansPage(), SignupPage(), periodOf(), FREQS, money(), OnlineCtx, Period (+7 more)
+### Community 13 - "recepcion/page.tsx"
+Cohesion: 0.17
+Nodes (24): metadata, durationOf(), kindOf(), MusicLibrary(), titleOf(), TYPES, addMusicTrack(), adminCtx() (+16 more)
 
 ### Community 14 - "camaras.py"
 Cohesion: 0.15
@@ -301,9 +308,9 @@ Nodes (26): subprocess, aqui(), asistente(), b64url(), b64url_decode(), configur
 Cohesion: 0.23
 Nodes (13): ASSESSMENT_COLUMNS, AssessmentRow, AssessmentView(), BAR, fmtDate(), toAssessmentRow(), AreaKey, AREAS (+5 more)
 
-### Community 16 - "camaras/page.tsx"
-Cohesion: 0.26
-Nodes (8): dynamic, metadata, Site, CameraPlayer(), defineElement(), PlayerEl, CameraInfo, CamerasView()
+### Community 16 - "TurnstileKiosk.tsx"
+Cohesion: 0.13
+Nodes (23): AD_SLIDES, call(), cookieName(), deniedText(), load(), pickVoice(), readCookie(), REASONS (+15 more)
 
 ### Community 17 - "negocio/page.tsx"
 Cohesion: 0.22
@@ -313,21 +320,21 @@ Nodes (13): DashboardBody(), metadata, n(), TABS, Delta(), Heatmap(), Kpi(), Pea
 Cohesion: 0.12
 Nodes (38): Badge(), confirmDelete(), errorText(), Field(), Loading(), uploadMedia(), RoutineItem, Activities() (+30 more)
 
-### Community 19 - "createClient"
-Cohesion: 0.06
-Nodes (65): ActivitiesPage(), metadata, CamerasPage(), HistorialPage(), ComunicacionPage(), metadata, TeamPage(), MachinesPage() (+57 more)
+### Community 19 - "getAdminContext"
+Cohesion: 0.08
+Nodes (50): metadata, TeamPage(), PagosLayout(), ProgramsPage(), metadata, metadata, NewMemberPage(), adjustMembershipEnd() (+42 more)
 
 ### Community 20 - "_lib.ts"
-Cohesion: 0.21
-Nodes (32): GET, POST, Member, METHOD, sendBirthday(), sendExpired(), sendReceipt(), sendReminder() (+24 more)
+Cohesion: 0.10
+Nodes (51): GET, POST, Member, METHOD, sendBirthday(), sendExpired(), sendReceipt(), sendReminder() (+43 more)
 
-### Community 21 - "react"
-Cohesion: 0.06
-Nodes (82): F(), PadronForm(), Submit(), AccessSettingsForm(), DAYS, EMPTY, PlanHoursForm(), AgentPanel() (+74 more)
+### Community 21 - "admin/ui.tsx"
+Cohesion: 0.10
+Nodes (46): InfoTip(), PassActionState, AccessSettingsForm(), IssuePassForm(), ScaleImportState, Action, AssessmentForm(), Num() (+38 more)
 
 ### Community 22 - "formObject"
-Cohesion: 0.22
-Nodes (26): formObject(), addEquipment(), bookForMember(), cancelBookingDesk(), cancelSession(), classGuard(), createSeries(), createSeriesRpc() (+18 more)
+Cohesion: 0.12
+Nodes (39): ActivitiesPage(), metadata, GridPage(), metadata, metadata, RoomsPage(), metadata, equipmentLabel() (+31 more)
 
 ### Community 23 - "inter.py"
 Cohesion: 0.16
@@ -389,25 +396,29 @@ Nodes (26): public.role_permissions, public.staff_permission_overrides, private.
 Cohesion: 0.09
 Nodes (16): buffet_items_touch, buffet_orders_touch, buffet_settings_touch, public.buffet_items, public.buffet_menu, public.buffet_order_items, public.buffet_orders, public.buffet_payouts (+8 more)
 
-### Community 38 - "accesos/page.tsx"
-Cohesion: 0.27
-Nodes (15): metadata, METHOD, createAgentToken(), createKioskToken(), deviceAction(), DeviceOp, enrollMember(), forgetDeviceUser() (+7 more)
+### Community 38 - "createClient"
+Cohesion: 0.17
+Nodes (24): AccessPage(), metadata, METHOD, AdminLayout(), GET(), createAgentToken(), createKioskToken(), deviceAction() (+16 more)
 
-### Community 39 - "ref_lucide_react"
-Cohesion: 0.10
-Nodes (22): addDays(), AgendaWeek(), metadata, mondayOf(), metadata, MyClassesPage(), Stat(), metadata (+14 more)
+### Community 39 - "next"
+Cohesion: 0.04
+Nodes (58): nextConfig, addDays(), AgendaWeek(), metadata, mondayOf(), AssessmentPage(), metadata, CamerasPage() (+50 more)
 
-### Community 40 - "padron-actions.ts"
-Cohesion: 0.21
-Nodes (12): AccessPage(), metadata, PostersPage(), approveStaffRequest(), generatePassword(), origin(), PUBLIC_ERRORS, submitStaffRequest() (+4 more)
+### Community 40 - "pases/page.tsx"
+Cohesion: 0.11
+Nodes (22): FILTERS, metadata, PAY, metadata, PostersPage(), issueDayPass(), METHODS, revokeDayPass() (+14 more)
 
-### Community 41 - "[org]/page.tsx"
-Cohesion: 0.08
-Nodes (30): PagarPage(), generateMetadata(), GymHome(), NAV, revalidate, IosInstallButton(), Step(), REVEAL_BOOT (+22 more)
+### Community 41 - "pagar/page.tsx"
+Cohesion: 0.09
+Nodes (29): dynamic, metadata, Options, PagarPage(), GymHome(), PaymentFormInner(), FREQS, money() (+21 more)
+
+### Community 42 - "VideoRTC"
+Cohesion: 0.14
+Nodes (7): Site, CameraPlayer(), defineElement(), PlayerEl, CameraInfo, CamerasView(), VideoRTC
 
 ### Community 43 - "app-ios/package.json"
 Cohesion: 0.09
-Nodes (22): devDependencies, @types/react, typescript, main, name, private, version, Loading() (+14 more)
+Nodes (21): devDependencies, @types/react, typescript, main, name, private, version, Loading() (+13 more)
 
 ### Community 44 - "public.payment_ledger"
 Cohesion: 0.17
@@ -418,8 +429,8 @@ Cohesion: 0.17
 Nodes (11): payments_force_recorder, public.payment_ledger, public.void_payment(), private.payments_force_recorder, public.billing_accounts, public.invoices, public.members, public.membership_plans (+3 more)
 
 ### Community 46 - "assessment-actions.ts"
-Cohesion: 0.24
-Nodes (11): addScaleReading(), assessmentSchema, coach(), deleteAssessment(), importScaleCsv(), int(), opt(), saveAssessment() (+3 more)
+Cohesion: 0.15
+Nodes (17): metadata, ScaleImportPage(), metadata, StudentPage(), addScaleReading(), assessmentSchema, coach(), deleteAssessment() (+9 more)
 
 ### Community 47 - "Button"
 Cohesion: 0.17
@@ -430,32 +441,32 @@ Cohesion: 0.08
 Nodes (24): dependencies, expo, expo-apple-authentication, expo-brightness, expo-constants, expo-crypto, expo-font, @expo-google-fonts/dm-sans (+16 more)
 
 ### Community 49 - "index.tsx"
-Cohesion: 0.13
-Nodes (21): RootNavigator(), SinPlan(), CuentaScreen(), PaseScreen(), useScannerMode(), FamilyPicker(), useAuth(), formatDate() (+13 more)
+Cohesion: 0.15
+Nodes (18): RootNavigator(), SinPlan(), CuentaScreen(), PaseScreen(), useScannerMode(), FamilyPicker(), useAuth(), formatDate() (+10 more)
 
 ### Community 50 - "retention.ts"
-Cohesion: 0.24
-Nodes (12): ChallengesScreen(), toggle(), metadata, RetosPage(), AdminChallenge, ChallengeMetric, fmtAmount(), fmtDay() (+4 more)
+Cohesion: 0.22
+Nodes (13): ChallengesScreen(), toggle(), metadata, RetosPage(), AdminChallenge, ChallengeMetric, fmtAmount(), fmtDay() (+5 more)
 
 ### Community 51 - "pantallas/page.tsx"
-Cohesion: 0.05
-Nodes (67): dynamic, GET(), metadata, ScreensPage(), AD_SLIDES, call(), cookieName(), deniedText() (+59 more)
+Cohesion: 0.14
+Nodes (26): dynamic, GET(), metadata, ScreensPage(), updateKioskSlide(), KIOSK_BUCKET, kioskSlideUrl(), KioskSlideEditor() (+18 more)
 
-### Community 52 - "engagement/actions.ts"
-Cohesion: 0.25
-Nodes (13): applyReferral(), ctxFor(), endFriendPair(), errorText(), FORBIDDEN, KINDS, markContacted(), noticeSchema (+5 more)
+### Community 52 - "Card"
+Cohesion: 0.10
+Nodes (29): ComunicacionPage(), metadata, metadata, ReferidosPage(), RetosPage(), metadata, ReglasPage(), PassesPage() (+21 more)
 
 ### Community 53 - "intermediario.py"
 Cohesion: 0.14
 Nodes (27): ctypes, shutil, asistente(), comando_aviso(), config_path(), configurar(), configurar_energia(), copiar_exe() (+19 more)
 
-### Community 54 - "platform.ts"
-Cohesion: 0.17
-Nodes (18): ClassesScreen(), KNOWN_ERRORS, ClasesPage(), metadata, capitalize(), ClassSchedule(), ClassScheduleProps, equipmentNoun() (+10 more)
+### Community 54 - "ClassSchedule.tsx"
+Cohesion: 0.18
+Nodes (17): ClassesScreen(), KNOWN_ERRORS, ClasesPage(), metadata, capitalize(), ClassSchedule(), ClassScheduleProps, equipmentNoun() (+9 more)
 
 ### Community 55 - "[sessionId]/page.tsx"
-Cohesion: 0.09
-Nodes (45): metadata, SessionPage(), STATUS, metadata, StudentsPage(), EncuestasPage(), metadata, npsTone() (+37 more)
+Cohesion: 0.12
+Nodes (32): metadata, SessionPage(), STATUS, metadata, StudentsPage(), metadata, RANGES, TrainerMembersPage() (+24 more)
 
 ### Community 56 - "0007_training_automation.sql"
 Cohesion: 0.16
@@ -466,12 +477,12 @@ Cohesion: 0.16
 Nodes (19): Activities, AdminLayout, App(), Dashboard, Exercises, MemberDetail, Members, Payments (+11 more)
 
 ### Community 58 - "app-ios/src/components/ui.tsx"
-Cohesion: 0.26
-Nodes (14): Button(), Card(), Field(), LinkText(), Notice(), Screen(), styles, Title() (+6 more)
+Cohesion: 0.29
+Nodes (12): Button(), Card(), Field(), LinkText(), Notice(), Screen(), styles, Title() (+4 more)
 
 ### Community 59 - "AuthProvider.tsx"
-Cohesion: 0.17
-Nodes (13): AuthState, Ctx, FamilyMember, MemberState, Org, extra, ORG_SLUG, SUPABASE_PUBLISHABLE_KEY (+5 more)
+Cohesion: 0.12
+Nodes (18): AuthProvider(), AuthState, Ctx, FamilyMember, MemberState, Org, CheckinToken, useCheckinToken() (+10 more)
 
 ### Community 60 - "public.org_report"
 Cohesion: 0.10
@@ -485,13 +496,13 @@ Nodes (21): @types/node@^24.13.6, @types/qrcode@^1.5.6, @types/react-dom@^19.2.7
 Cohesion: 0.10
 Nodes (20): jobs, windows-exe, name, on, push, workflow_dispatch, branches, paths (+12 more)
 
-### Community 63 - "shared.ts"
-Cohesion: 0.15
-Nodes (15): FILTERS, metadata, Achievements, Badge, ENGAGEMENT_ERRORS, HistoryRow, MemberEngagement, NewMemberOption (+7 more)
+### Community 63 - "ConfirmAction.tsx"
+Cohesion: 0.10
+Nodes (17): ActionButton(), Bare, InlineError(), PendingButton(), TRIGGER, useBare(), RequestCard(), RequestRow (+9 more)
 
-### Community 64 - "PassScreen.tsx"
-Cohesion: 0.17
-Nodes (19): PassScreen(), wait(), MembershipBanner(), MembershipBannerProps, formatPeriodEnd(), getPassStatus(), isNoMembership(), NO_MEMBERSHIP (+11 more)
+### Community 64 - "platform.ts"
+Cohesion: 0.13
+Nodes (23): metadata, PassScreen(), wait(), MembershipBanner(), MembershipBannerProps, formatPeriodEnd(), getPassStatus(), isNoMembership() (+15 more)
 
 ### Community 65 - "0013_admin_panel.sql"
 Cohesion: 0.12
@@ -522,20 +533,20 @@ Cohesion: 0.18
 Nodes (16): dynamic, json(), maxDuration, POST(), assessmentPromptText(), aiExercise, aiRoutine, buildPrompt() (+8 more)
 
 ### Community 72 - "payments/actions.ts"
-Cohesion: 0.06
-Nodes (56): CierrePage(), metadata, Totals, metadata, OnlinePage(), RefundInfo, refundText(), SOURCE (+48 more)
+Cohesion: 0.11
+Nodes (35): dynamic, ERR, esc(), GET(), getOffer(), Offer, page(), POST() (+27 more)
 
-### Community 74 - "messages/route.ts"
-Cohesion: 0.23
-Nodes (13): Claimed, dynamic, GET(), json(), maxDuration, ComunicacionLayout(), buildEmail(), emailConfigured() (+5 more)
+### Community 74 - "health/route.ts"
+Cohesion: 0.14
+Nodes (23): buildMessage(), duration(), dynamic, esc(), GET(), json(), maxDuration, minutesBetween() (+15 more)
 
 ### Community 75 - "0018_audit_fixes.sql"
 Cohesion: 0.12
 Nodes (17): public.end_series(), public.expire_memberships(), public.member_directory, public.record_payment(), public.staff_contacts(), public.billing_accounts, public.bookings, public.class_series (+9 more)
 
-### Community 76 - "mercadopago.ts"
-Cohesion: 0.13
-Nodes (28): dynamic, GET(), json(), POST(), cancelPreapproval(), getAuthorizedPayment(), getPayment(), getPreapproval() (+20 more)
+### Community 76 - "pizarra/page.tsx"
+Cohesion: 0.28
+Nodes (19): BoardPage(), metadata, dynamic, json(), POST(), BOARD_ERRORS, boardCtx(), boardSound() (+11 more)
 
 ### Community 77 - "dependencies"
 Cohesion: 0.17
@@ -558,28 +569,28 @@ Cohesion: 0.31
 Nodes (4): Aperturas, conectar(), Aperturas pedidas por la tablet del molinete (QR). Se ejecutan al instante; no…, conn: conexión ya abierta (dentro de un ciclo). Un corte con el lector se…
 
 ### Community 82 - "useMember"
-Cohesion: 0.15
-Nodes (17): metadata, ProgresoPage(), ProgressScreen(), dayKeyFormatter, localDayKey(), StrengthProgress(), StrengthProgressProps, Ctx (+9 more)
+Cohesion: 0.22
+Nodes (13): metadata, ProgresoPage(), ProgressScreen(), dayKeyFormatter, localDayKey(), StrengthProgress(), StrengthProgressProps, Ctx (+5 more)
 
 ### Community 83 - "Servicio"
 Cohesion: 0.18
 Nodes (5): escribir_go2rtc(), Portero, puerto_abierto(), Servicio, una_sola_instancia()
 
 ### Community 84 - "labels.ts"
-Cohesion: 0.11
-Nodes (24): GuestPass, GuestsScreen(), Quota, ymd(), GuestsPage(), metadata, dynamic, metadata (+16 more)
+Cohesion: 0.12
+Nodes (23): GuestPass, GuestsScreen(), Quota, ymd(), dynamic, metadata, PublicPass, PublicPassPage() (+15 more)
 
-### Community 85 - "yo/YoScreen.tsx"
-Cohesion: 0.23
-Nodes (11): metadata, YoPage(), AchievementsCard(), addDays(), fmtTs(), fmtYmd(), FreezeCard(), tsYmd() (+3 more)
+### Community 85 - "shared.ts"
+Cohesion: 0.09
+Nodes (31): metadata, YoPage(), AchievementsCard(), addDays(), fmtTs(), fmtYmd(), FreezeCard(), tsYmd() (+23 more)
 
 ### Community 86 - "billing-actions.ts"
-Cohesion: 0.24
-Nodes (10): emptyToUndef(), METHODS, planSchema, recordPayment(), savePlan(), saveRates(), voidPayment(), PERIOD_MAP (+2 more)
+Cohesion: 0.18
+Nodes (17): metadata, PlansPage(), emptyToUndef(), METHODS, planSchema, recordPayment(), savePlan(), saveRates() (+9 more)
 
 ### Community 87 - "[...path]/route.ts"
-Cohesion: 0.09
-Nodes (37): createSchema, createStaffAccount(), deleteStaff(), generatePassword(), isExclusiveStaffAccount(), isThisGymOnlyAccount(), loadTarget(), resetStaffPassword() (+29 more)
+Cohesion: 0.20
+Nodes (18): Ctx, deviceIp(), dynamic, GET, handle(), POST, same(), text() (+10 more)
 
 ### Community 88 - "0050_tv_pair_and_class_boards.sql"
 Cohesion: 0.16
@@ -609,9 +620,9 @@ Nodes (10): BookingStatus, ClasesScreen(), ClassCard(), dayKey(), dayLabel(), fo
 Cohesion: 0.44
 Nodes (7): HELP_VIDEOS, HelpVideo, helpVideoFor(), helpVideoPoster(), helpVideoSrc(), ROUTES, HelpVideoButton()
 
-### Community 95 - "createClient"
-Cohesion: 0.16
-Nodes (14): MemberPasswordForm(), ChangePasswordForm(), ChangePasswordPage(), metadata, safeNext(), MfaScreen(), Props, metadata (+6 more)
+### Community 95 - "ref_lucide_react"
+Cohesion: 0.08
+Nodes (29): LoginForm(), Mode, safeNext(), MemberPasswordForm(), ChangePasswordForm(), ChangePasswordPage(), metadata, safeNext() (+21 more)
 
 ### Community 96 - "public.class_sessions_availability"
 Cohesion: 0.20
@@ -621,9 +632,9 @@ Nodes (10): public.class_sessions_availability, public.peak_hours(), public.sess
 Cohesion: 0.17
 Nodes (9): private.is_org_admin(), product_costs_touch, public.product_costs, public.sale_item_costs, public.organizations, public.products, public.sale_items, public.staff (+1 more)
 
-### Community 98 - "health/route.ts"
-Cohesion: 0.26
-Nodes (11): buildMessage(), duration(), dynamic, esc(), GET(), json(), maxDuration, minutesBetween() (+3 more)
+### Community 98 - "comunicacion/retos/page.tsx"
+Cohesion: 0.18
+Nodes (17): EncuestasPage(), metadata, npsTone(), PERIODS, scoreTone(), metadata, PHASE, NpsToggle() (+9 more)
 
 ### Community 99 - "TodayLive.tsx"
 Cohesion: 0.29
@@ -661,17 +672,17 @@ Nodes (8): Ingresar(), signInWithApple(), signInWithGoogle(), SocialResult, AUTH
 Cohesion: 0.33
 Nodes (5): addDays(), fmtTs(), fmtYmd(), FreezeCard(), tsYmd()
 
-### Community 111 - "login/page.tsx"
-Cohesion: 0.13
-Nodes (18): GET(), ConfirmPage(), confirm(), metadata, safeNext(), TYPES, MemberPasswordPage(), metadata (+10 more)
+### Community 111 - "login/LoginForm.tsx"
+Cohesion: 0.14
+Nodes (16): GET(), ConfirmPage(), confirm(), metadata, safeNext(), TYPES, MemberPasswordPage(), metadata (+8 more)
 
-### Community 112 - "access-plus/actions.ts"
-Cohesion: 0.29
-Nodes (9): issueDayPass(), METHODS, PassActionState, revokeDayPass(), saveAccessSettings(), savePlanHours(), toCents(), passError() (+1 more)
+### Community 112 - "TvScreen.tsx"
+Cohesion: 0.17
+Nodes (11): IdleScreen(), ClassesSlide(), LEVEL, load(), NowSlide(), save(), Slide, time() (+3 more)
 
 ### Community 113 - "ScheduleForms.tsx"
 Cohesion: 0.21
-Nodes (13): metadata, RoomsPage(), EQUIPMENT_KINDS, equipmentLabel(), isKnownEquipmentKind(), LABELS, Action, BareAction (+5 more)
+Nodes (10): EQUIPMENT_KINDS, isKnownEquipmentKind(), LABELS, Action, BareAction, EquipmentKindField(), GenerateButton(), Opt (+2 more)
 
 ### Community 114 - "test.check"
 Cohesion: 0.22
@@ -689,9 +700,9 @@ Nodes (8): public.membership_members, public.membership_plans, public.membership
 Cohesion: 0.36
 Nodes (5): CalendarIcon(), P, QrIcon(), UserIcon(), react-native-svg
 
-### Community 118 - "MachineForms.tsx"
-Cohesion: 0.15
-Nodes (11): MachinePage(), metadata, ExistingMemberInvite(), Bare, ExerciseOption, MachineForm(), TvCodeForm(), TvLinkPanel() (+3 more)
+### Community 118 - "useActionForm"
+Cohesion: 0.06
+Nodes (39): AgentPanel(), Bare, CopyValue(), DeviceButtons(), EnrollForm(), KioskPanel(), OpenTurnstileButton(), RegisterDeviceForm() (+31 more)
 
 ### Community 119 - "0034_trainer_tools.sql"
 Cohesion: 0.25
@@ -757,9 +768,9 @@ Nodes (4): public.member_delete(), public.access_device_users, public.members, p
 Cohesion: 0.33
 Nodes (3): auth.users, storage.buckets, storage.objects
 
-### Community 135 - "0056_mp_subscriptions.sql"
-Cohesion: 0.09
-Nodes (18): anon, authenticated, public, public.billing_accounts, public.members, public.membership_plans, public.organizations, public.payments (+10 more)
+### Community 135 - "public.turnstile_scan"
+Cohesion: 0.05
+Nodes (32): anon, auth.users, authenticated, public, public.access_commands, public.billing_accounts, public.checkins, public.day_pass_entries (+24 more)
 
 ### Community 136 - "0042_signup_link_on_confirm.sql"
 Cohesion: 0.50
@@ -773,9 +784,9 @@ Nodes (4): crons, framework, rewrites, $schema
 Cohesion: 0.50
 Nodes (4): pg_extension, public.access_device_query_users(), public.access_unknown_devices, public.access_unknown_nearby()
 
-### Community 140 - "Card"
-Cohesion: 0.08
-Nodes (36): metadata, ScaleImportPage(), metadata, ReferidosPage(), metadata, PHASE, RetosPage(), metadata (+28 more)
+### Community 140 - "CoachForms.tsx"
+Cohesion: 0.18
+Nodes (8): Action, AssignableStudent, ExerciseInitial, ExerciseOpt, LEVELS, MUSCLES, NewExerciseForm(), TrainerSelectForm()
 
 ### Community 141 - "platform/vercel.json"
 Cohesion: 0.50
@@ -785,13 +796,17 @@ Nodes (3): crons, framework, $schema
 Cohesion: 0.16
 Nodes (15): dynamic, ExerciseCard(), fmtDay(), fmtSets(), MachineQrPage(), metadata, AI_DAILY_LIMIT, DashboardTotals (+7 more)
 
+### Community 218 - "[org]/page.tsx"
+Cohesion: 0.17
+Nodes (10): generateMetadata(), NAV, revalidate, IosInstallButton(), Step(), REVEAL_BOOT, RevealObserver(), SplitWords() (+2 more)
+
 ### Community 220 - "os"
 Cohesion: 0.32
 Nodes (6): os, sys, time, Prueba: ¿el lector abre el molinete a pedido desde la red? Le manda al lector…, Prueba de SOLO LECTURA del lector ZKTeco MB360 por la red local (puerto 4370).…, zk
 
-### Community 221 - "comunicacion/page.tsx"
-Cohesion: 0.32
-Nodes (7): metadata, sendTestEmail(), ActionButton(), NoticeEditor(), NOTICE_ORDER, renderTemplate(), sampleVars()
+### Community 221 - "AdminNav.tsx"
+Cohesion: 0.29
+Nodes (9): AdminNav(), ICONS, SectionTabs(), Permission, AdminSection, findActiveTab(), SectionCtx, SectionIcon (+1 more)
 
 ### Community 223 - "Cámaras (PC del gimnasio)"
 Cohesion: 0.33
@@ -806,20 +821,20 @@ Cohesion: 0.20
 Nodes (11): fmt(), LastSet, LoadSuggestion, parseRepRange(), roundLoad(), suggestLoad(), down, fit (+3 more)
 
 ### Community 226 - "WebEditor.tsx"
-Cohesion: 0.39
-Nodes (8): compress(), DAYS, Gallery(), ImageSlot(), TextField(), TextFieldProps, useUploader(), WebEditor()
+Cohesion: 0.33
+Nodes (9): compress(), DAYS, Gallery(), ImageSlot(), TextField(), TextFieldProps, useUploader(), WebEditor() (+1 more)
 
 ### Community 227 - "public.rename_room"
 Cohesion: 0.40
 Nodes (4): public.rename_room(), public.class_series, public.class_sessions, public.rooms
 
 ### Community 228 - "createAdminClient"
-Cohesion: 0.06
-Nodes (50): ACTIONS, dynamic, json(), POST(), dynamic, json(), POST(), dynamic (+42 more)
+Cohesion: 0.05
+Nodes (62): @supabase/supabase-js, ACTIONS, dynamic, json(), POST(), dynamic, json(), POST() (+54 more)
 
-### Community 229 - "server.ts"
-Cohesion: 0.08
-Nodes (45): GridPage(), metadata, AssessmentPage(), metadata, metadata, StudentPage(), metadata, metadata (+37 more)
+### Community 229 - "productos/page.tsx"
+Cohesion: 0.17
+Nodes (14): addDays(), fmtDay(), GananciasPage(), metadata, asPrice(), metadata, ProductosPage(), metadata (+6 more)
 
 ### Community 230 - "period.ts"
 Cohesion: 0.47
@@ -829,33 +844,49 @@ Nodes (9): addDays(), d(), daysBetween(), firstOfMonth(), lastOfMonth(), Period,
 Cohesion: 0.20
 Nodes (9): private.staff_secret_on_insert, public.locations, private.staff_qr_signature(), public.staff_entries, public.staff_secrets, public.access_devices, public.organizations, public.staff (+1 more)
 
-### Community 238 - "retention-actions.ts"
-Cohesion: 0.13
-Nodes (18): metadata, WebPage(), DAY_SHORT, hoursText(), imageUrl, profileSchema, saveWebProfile(), WebValues (+10 more)
+### Community 234 - "App de iPhone "Evolution Fitness": cómo publicarla en el App Store"
+Cohesion: 0.20
+Nodes (9): App de iPhone "Evolution Fitness": cómo publicarla en el App Store, Para probar en la PC mientras se programa (opcional), Paso 1 · Cuenta de desarrollador de Apple (una sola vez), Paso 2 · Configurar Supabase (2 cosas, 3 minutos), Paso 3 · Subir la web (ya está el código), Paso 4 · Compilar la app (desde la PC, en PowerShell), Paso 5 · Subirla a App Store Connect y probarla con TestFlight, Paso 6 · Ficha del App Store y envío a revisión (+1 more)
 
-### Community 239 - "public.system_incidents_pending"
-Cohesion: 0.27
-Nodes (8): auth.users, public.access_commands, public.system_health_tick(), public.system_incidents, public.system_incidents_pending(), public.access_devices, public.organizations, public.staff
+### Community 235 - "ProductForm.tsx"
+Cohesion: 0.38
+Nodes (7): asInput(), ProductForm(), ProductValues, ProductImagePicker(), toSquareJpeg(), priceForMarkup(), profitOf()
+
+### Community 236 - "login/actions.ts"
+Cohesion: 0.46
+Nodes (7): emailForDniLogin(), isEmail(), onlyDigits(), resetPasswordWithCode(), resolveEmail(), Result, sendPasswordResetCode()
+
+### Community 238 - "server.ts"
+Cohesion: 0.09
+Nodes (26): dynamic, metadata, metadata, StaffPassPage(), metadata, TemplatesPage(), metadata, WebPage() (+18 more)
+
+### Community 239 - "carta/page.tsx"
+Cohesion: 0.33
+Nodes (5): asInput(), BuffetCartaPage(), Item, metadata, LooseDb
 
 ### Community 240 - "scale-csv.ts"
 Cohesion: 0.31
 Nodes (9): MATCHERS, norm(), ParsedScale, parseScaleCsv(), parseScaleDate(), ScaleRow, splitLine(), toNumber() (+1 more)
 
-### Community 241 - "template-actions.ts"
-Cohesion: 0.31
-Nodes (8): metadata, TemplatesPage(), deleteTemplate(), quickSaveTemplate(), refresh(), saveTemplate(), schema, TemplateRow
+### Community 241 - "TemplatesManager.tsx"
+Cohesion: 0.36
+Nodes (7): Action, BareAction, EXAMPLE, TemplateEditor(), TemplateFields(), TemplateRow, TemplatesManager()
 
-### Community 243 - "mpConfigured"
-Cohesion: 0.15
-Nodes (23): dynamic, esc(), GET(), dynamic, ERR, esc(), GET(), getOffer() (+15 more)
+### Community 242 - "PlanHoursForm.tsx"
+Cohesion: 0.53
+Nodes (5): DAYS, EMPTY, PlanHoursForm(), formatWindows(), parseWindows()
+
+### Community 243 - "music/route.ts"
+Cohesion: 0.60
+Nodes (4): dynamic, json(), POST(), musicUrl()
 
 ### Community 244 - "floor/actions.ts"
-Cohesion: 0.35
-Nodes (11): approveDraft(), claimTvCode(), FLOOR_ERRORS, floorCtx(), linkTv(), machineSchema, msg(), saveMachine() (+3 more)
+Cohesion: 0.20
+Nodes (16): MachinePage(), metadata, MachinesPage(), metadata, approveDraft(), claimTvCode(), FLOOR_ERRORS, floorCtx() (+8 more)
 
-### Community 248 - "next"
-Cohesion: 0.06
-Nodes (12): LoginForm(), Mode, safeNext(), nextConfig, metadata, StaffLoginPage(), safeNext(), StaffLoginForm() (+4 more)
+### Community 246 - "FriendPromoForm.tsx"
+Cohesion: 0.60
+Nodes (4): FriendPromoForm(), FriendPromoSettings, Pct(), Promo()
 
 ### Community 250 - "Intermediario del lector (PC del gimnasio)"
 Cohesion: 0.33
@@ -870,24 +901,24 @@ Cohesion: 0.67
 Nodes (3): tailwindcss@^4.3.3, tailwindcss, tailwindcss@^4.3.3
 
 ## Knowledge Gaps
-- **649 isolated node(s):** `ICONS`, `Props`, `Variant`, `BuffetCategory`, `BuffetDay` (+644 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1296 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **657 isolated node(s):** `Paso 1 · Cuenta de desarrollador de Apple (una sola vez)`, `Paso 2 · Configurar Supabase (2 cosas, 3 minutos)`, `Paso 3 · Subir la web (ya está el código)`, `Paso 4 · Compilar la app (desde la PC, en PowerShell)`, `Paso 5 · Subirla a App Store Connect y probarla con TestFlight` (+652 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1310 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `AdminForms.tsx`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `Portal.tsx`, `AssessmentView.tsx`, `camaras/page.tsx`, `errorText`, `MemberDetail.tsx`, `ReceptionScreen.tsx`, `src/components/ui.tsx`, `ActiveWorkout.tsx`, `ref_lucide_react`, `[org]/page.tsx`, `app-ios/package.json`, `Button`, `index.tsx`, `retention.ts`, `pantallas/page.tsx`, `platform.ts`, `[sessionId]/page.tsx`, `App.tsx`, `app-ios/src/components/ui.tsx`, `AuthProvider.tsx`, `PassScreen.tsx`, `payments/actions.ts`, `useMember`, `labels.ts`, `yo/YoScreen.tsx`, `PeakHours.tsx`, `clases.tsx`, `HelpVideoButton.tsx`, `createClient`, `WebEditor.tsx`, `TodayLive.tsx`, `server.ts`, `Dashboard.tsx`, `_claude_tmp/YoScreen.tsx`, `login/page.tsx`, `ScheduleForms.tsx`, `MachineForms.tsx`, `next`, `pantalla-tv-descartada/page.tsx`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
-- **Why does `next` connect `next` to `app/buffet/page.tsx`, `AdminForms.tsx`, `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `camaras/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `createClient`, `react`, `ReceptionScreen.tsx`, `ActiveWorkout.tsx`, `accesos/page.tsx`, `ref_lucide_react`, `padron-actions.ts`, `[org]/page.tsx`, `assessment-actions.ts`, `retention.ts`, `pantallas/page.tsx`, `platform.ts`, `[sessionId]/page.tsx`, `platform/package.json`, `shared.ts`, `PassScreen.tsx`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `messages/route.ts`, `dependencies`, `useMember`, `labels.ts`, `yo/YoScreen.tsx`, `[...path]/route.ts`, `PeakHours.tsx`, `comunicacion/page.tsx`, `createClient`, `createAdminClient`, `server.ts`, `_claude_tmp/YoScreen.tsx`, `login/page.tsx`, `retention-actions.ts`, `ScheduleForms.tsx`, `template-actions.ts`, `mpConfigured`, `access-plus/actions.ts`, `floor/actions.ts`, `MachineForms.tsx`, `pantalla-tv-descartada/page.tsx`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
-- **Why does `createClient()` connect `createClient` to `app/buffet/page.tsx`, `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `admin/layout.tsx`, `pizarra/page.tsx`, `getPublicGym`, `Card`, `RatesForm.tsx`, `camaras/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `formObject`, `accesos/page.tsx`, `ref_lucide_react`, `padron-actions.ts`, `[org]/page.tsx`, `assessment-actions.ts`, `pantallas/page.tsx`, `engagement/actions.ts`, `[sessionId]/page.tsx`, `shared.ts`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `labels.ts`, `billing-actions.ts`, `comunicacion/page.tsx`, `createClient`, `TodayLive.tsx`, `createAdminClient`, `server.ts`, `retention-actions.ts`, `login/page.tsx`, `access-plus/actions.ts`, `ScheduleForms.tsx`, `template-actions.ts`, `mpConfigured`, `floor/actions.ts`, `MachineForms.tsx`, `next`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **What connects `ICONS`, `Props`, `Variant` to the rest of the system?**
-  _649 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `react` connect `ref_lucide_react` to `app/buffet/page.tsx`, `inscripcion/page.tsx`, `member-context.ts`, `board.ts`, `PadronForm.tsx`, `CoachForms.tsx`, `recepcion/page.tsx`, `Portal.tsx`, `AssessmentView.tsx`, `TurnstileKiosk.tsx`, `errorText`, `admin/ui.tsx`, `MemberDetail.tsx`, `ReceptionScreen.tsx`, `src/components/ui.tsx`, `ActiveWorkout.tsx`, `pagar/page.tsx`, `VideoRTC`, `app-ios/package.json`, `Button`, `index.tsx`, `retention.ts`, `pantallas/page.tsx`, `ClassSchedule.tsx`, `[sessionId]/page.tsx`, `App.tsx`, `app-ios/src/components/ui.tsx`, `AuthProvider.tsx`, `ConfirmAction.tsx`, `platform.ts`, `useMember`, `labels.ts`, `shared.ts`, `PeakHours.tsx`, `[org]/page.tsx`, `clases.tsx`, `HelpVideoButton.tsx`, `WebEditor.tsx`, `TodayLive.tsx`, `ProductForm.tsx`, `Dashboard.tsx`, `_claude_tmp/YoScreen.tsx`, `login/LoginForm.tsx`, `server.ts`, `ScheduleForms.tsx`, `PlanHoursForm.tsx`, `TvScreen.tsx`, `useActionForm`, `pantalla-tv-descartada/page.tsx`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
+- **Why does `createClient()` connect `createClient` to `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `member-context.ts`, `recepcion/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `getAdminContext`, `formObject`, `next`, `pases/page.tsx`, `pagar/page.tsx`, `assessment-actions.ts`, `pantallas/page.tsx`, `Card`, `[sessionId]/page.tsx`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `pizarra/page.tsx`, `labels.ts`, `billing-actions.ts`, `ref_lucide_react`, `comunicacion/retos/page.tsx`, `TodayLive.tsx`, `productos/page.tsx`, `login/actions.ts`, `server.ts`, `login/LoginForm.tsx`, `carta/page.tsx`, `floor/actions.ts`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `app/buffet/page.tsx`, `menu/page.tsx`, `buffet/actions.ts`, `dbMessage`, `inscripcion/page.tsx`, `member-context.ts`, `PadronForm.tsx`, `recepcion/page.tsx`, `negocio/page.tsx`, `maquina/[code]/page.tsx`, `getAdminContext`, `admin/ui.tsx`, `formObject`, `ReceptionScreen.tsx`, `ActiveWorkout.tsx`, `createClient`, `pases/page.tsx`, `pagar/page.tsx`, `assessment-actions.ts`, `retention.ts`, `pantallas/page.tsx`, `Card`, `ClassSchedule.tsx`, `[sessionId]/page.tsx`, `platform/package.json`, `platform.ts`, `bookings/route.ts`, `routine/route.ts`, `payments/actions.ts`, `health/route.ts`, `pizarra/page.tsx`, `dependencies`, `useMember`, `labels.ts`, `shared.ts`, `billing-actions.ts`, `[...path]/route.ts`, `PeakHours.tsx`, `[org]/page.tsx`, `AdminNav.tsx`, `ref_lucide_react`, `comunicacion/retos/page.tsx`, `createAdminClient`, `productos/page.tsx`, `_claude_tmp/YoScreen.tsx`, `login/LoginForm.tsx`, `carta/page.tsx`, `server.ts`, `floor/actions.ts`, `sitemap.ts`, `robots.ts`, `pantalla-tv-descartada/page.tsx`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+- **What connects `Paso 1 · Cuenta de desarrollador de Apple (una sola vez)`, `Paso 2 · Configurar Supabase (2 cosas, 3 minutos)`, `Paso 3 · Subir la web (ya está el código)` to the rest of the system?**
+  _657 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app/buffet/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10299003322259136 - nodes in this community are weakly interconnected._
-- **Should `AdminForms.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09743589743589744 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12802275960170698 - nodes in this community are weakly interconnected._
+- **Should `menu/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.13054187192118227 - nodes in this community are weakly interconnected._
 - **Should `agente.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07317073170731707 - nodes in this community are weakly interconnected._
