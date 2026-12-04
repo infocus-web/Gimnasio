@@ -1,9 +1,9 @@
 {
   ".github/workflows/zk-agent-exe.yml": {
-    "mtime": 1792594930.6049285,
-    "seen": 1793838985.5599205,
-    "ast_hash": "ae755b0ff631d6537ec5358ff638b120",
-    "semantic_hash": "ae755b0ff631d6537ec5358ff638b120"
+    "mtime": 1796392691.7436674,
+    "seen": 1796399910.4867284,
+    "ast_hash": "34047ddf79d29edf1590d0bb347c54fd",
+    "semantic_hash": ""
   },
   ".oxlintrc.json": {
     "mtime": 1790203077.4697292,
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "platform/src/app/[org]/admin/layout.tsx": {
-    "mtime": 1796388469.6805992,
-    "seen": 1796389176.2947655,
-    "ast_hash": "799505212f463414965b5feaa1d92af0",
+    "mtime": 1796393598.990851,
+    "seen": 1796399910.4857204,
+    "ast_hash": "62bd5ac9187fe7455bb99314bdef8130",
     "semantic_hash": ""
   },
   "platform/src/app/[org]/admin/loading.tsx": {
@@ -516,9 +516,9 @@
     "semantic_hash": "1a83fa33318fe1e20781564f969c45a9"
   },
   "platform/src/app/[org]/molinete/TurnstileKiosk.tsx": {
-    "mtime": 1795743879.4702382,
-    "seen": 1795744148.8139572,
-    "ast_hash": "1e11af096cdad5a535e263f219043eb5",
+    "mtime": 1796393598.9988515,
+    "seen": 1796399910.4857204,
+    "ast_hash": "4b9ff9d0d2914e57b10fc7fef837b078",
     "semantic_hash": ""
   },
   "platform/src/app/[org]/molinete/page.tsx": {
@@ -1602,9 +1602,9 @@
     "semantic_hash": "d064dab0d36b0579f54ef255dc464909"
   },
   "platform/src/types/database.types.ts": {
-    "mtime": 1795747348.0846035,
-    "seen": 1795747992.6235447,
-    "ast_hash": "6fd6be7cb78018c2b8bdb4eead7e6108",
+    "mtime": 1796393555.6700172,
+    "seen": 1796399910.4857204,
+    "ast_hash": "ad5a2cb140634074648932418856eedf",
     "semantic_hash": ""
   },
   "platform/src/types/platform.ts": {
@@ -1626,10 +1626,10 @@
     "semantic_hash": "641689bc8b1316a296360bf3e9bf721e"
   },
   "platform/vercel.json": {
-    "mtime": 1792608774.766721,
-    "seen": 1793838986.0145965,
-    "ast_hash": "7055fff2d14b2bb237dfb9740d8d0623",
-    "semantic_hash": "7055fff2d14b2bb237dfb9740d8d0623"
+    "mtime": 1796389629.5211043,
+    "seen": 1796399910.4857204,
+    "ast_hash": "4a56f3bced2007230117c8c86da463db",
+    "semantic_hash": ""
   },
   "src/App.tsx": {
     "mtime": 1790203082.6281242,
@@ -1812,10 +1812,10 @@
     "semantic_hash": "19d25b3567e229be661f1f9863acf630"
   },
   "tools/zk-agent/agente.py": {
-    "mtime": 1792594930.6329331,
-    "seen": 1793838986.0487115,
-    "ast_hash": "9e60f43dbe02b376102538773593a99e",
-    "semantic_hash": "9e60f43dbe02b376102538773593a99e"
+    "mtime": 1796390718.0086403,
+    "seen": 1796399910.4867284,
+    "ast_hash": "895c2c6d4ae5fa6e7f7dfd7bb6212f46",
+    "semantic_hash": ""
   },
   "tools/zk-agent/config.ejemplo.json": {
     "mtime": 1792594930.6329331,
@@ -1830,10 +1830,10 @@
     "semantic_hash": "a5aaf6e5c08da0f4e2c6d64e971916bf"
   },
   "tools/zk-agent/intermediario.py": {
-    "mtime": 1792594930.6329331,
-    "seen": 1793838986.0507963,
-    "ast_hash": "160d54c33c0494bcf4c7dc49952d78dc",
-    "semantic_hash": "160d54c33c0494bcf4c7dc49952d78dc"
+    "mtime": 1796392691.6392453,
+    "seen": 1796399910.4867284,
+    "ast_hash": "61a77d59a9ba040bdcb862f076f67a84",
+    "semantic_hash": ""
   },
   "tools/zk-agent/probar_apertura.py": {
     "mtime": 1792543930.5694177,
@@ -3012,9 +3012,9 @@
     "semantic_hash": ""
   },
   "tools/zk-agent/LEEME.md": {
-    "mtime": 1792594930.6319337,
-    "seen": 1794664892.3132975,
-    "ast_hash": "6c4804cba68631ab6d9844911980cd54",
+    "mtime": 1796392691.7306676,
+    "seen": 1796399910.4867284,
+    "ast_hash": "fca7362f04d35f7e8c2520ebc14bc59c",
     "semantic_hash": ""
   },
   "tools/zk-agent/requirements.txt": {
@@ -3819,6 +3819,60 @@
     "mtime": 1796388461.9517934,
     "seen": 1796389176.2947655,
     "ast_hash": "7aa12e8ea80ca51c12541e4cedde5d01",
+    "semantic_hash": ""
+  },
+  "_to_delete/claude_tmp_20261204/inter.py": {
+    "mtime": 1796392691.5848103,
+    "seen": 1796399910.4857204,
+    "ast_hash": "61a77d59a9ba040bdcb862f076f67a84",
+    "semantic_hash": ""
+  },
+  "platform/src/app/[org]/admin/mi-pase/page.tsx": {
+    "mtime": 1796393585.450891,
+    "seen": 1796399910.4857204,
+    "ast_hash": "84ce1a8b900c1df67d1cbc36fdaac8b5",
+    "semantic_hash": ""
+  },
+  "platform/src/app/api/cron/health/route.ts": {
+    "mtime": 1796389627.787801,
+    "seen": 1796399910.4857204,
+    "ast_hash": "7ad1f8fa5fe7a7f679158609efc7b83b",
+    "semantic_hash": ""
+  },
+  "platform/src/features/admin/StaffQrPass.tsx": {
+    "mtime": 1796393585.0620954,
+    "seen": 1796399910.4857204,
+    "ast_hash": "a5c7d599686adc2c6e22861efeaeaf48",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/0067_system_alerts.sql": {
+    "mtime": 1796389627.350471,
+    "seen": 1796399910.4867284,
+    "ast_hash": "822a7c4f774009924abb4cc894a31fb5",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/0068_staff_qr_pass.sql": {
+    "mtime": 1796393588.1108642,
+    "seen": 1796399910.4867284,
+    "ast_hash": "b9effed319636c49fd5b4b2e4d7a0934",
+    "semantic_hash": ""
+  },
+  "tools/zk-agent/aviso_apagado.ps1": {
+    "mtime": 1796392678.2426414,
+    "seen": 1796399910.4867284,
+    "ast_hash": "5a0b0db3ea6f868c9c6134f60bfba131",
+    "semantic_hash": ""
+  },
+  "_to_delete/claude_tmp_20261204/LEEME.md": {
+    "mtime": 1796392691.7113059,
+    "seen": 1796399910.4867284,
+    "ast_hash": "70589153407aae02240187ee904c5e38",
+    "semantic_hash": ""
+  },
+  "_to_delete/claude_tmp_20261204/zk-agent-exe.yml": {
+    "mtime": 1796392691.704311,
+    "seen": 1796399910.4867284,
+    "ast_hash": "572154df0eeb9ee794fe451450588abc",
     "semantic_hash": ""
   }
 }
